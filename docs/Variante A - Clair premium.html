@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi des activités DI — Variante A (Clair premium)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/ag-grid-community@33.3.2/dist/ag-grid-community.min.js"></script>
+<style>
+:root{
+  --bg:#f5f6f3; --surface:#fff; --ink:#14201b; --ink-2:#4b5a53; --ink-3:#8a968f;
+  --line:#e6e9e4; --line-2:#eff1ed;
+  --brand:#0f5c45; --brand-2:#1b7a5c; --brand-soft:#e7f2ec;
+  --gold:#c9a227;
+  --ok:#1a8a5a; --ok-bg:#e6f5ed;
+  --run:#2f6fdb; --run-bg:#eaf1fd;
+  --late:#c8382e; --late-bg:#fdecea;
+  --todo:#9a6b00; --todo-bg:#fdf4dc;
+  --arch:#6b7280; --arch-bg:#f1f2f4;
+  --radius:14px; --shadow:0 1px 2px rgba(16,32,24,.04),0 4px 16px rgba(16,32,24,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:248px 1fr;height:100vh}
+
+/* ---------- Sidebar ---------- */
+.side{background:#0d2a21;color:#cfe0d8;display:flex;flex-direction:column;padding:20px 14px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1b7a5c,#0f5c45);display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.logo b{display:block;color:#fff;font-size:15px;letter-spacing:.2px}
+.logo small{font-size:11.5px;color:#8fb3a4}
+.nav-label{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#6f948485;color:#6f9484;padding:14px 10px 6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:#cfe0d8;text-decoration:none;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.05)}
+.nav a.on{background:rgba(255,255,255,.09);color:#fff}
+.nav a.on::before{content:"";width:3px;height:18px;border-radius:3px;background:var(--gold);margin-left:-10px;margin-right:-4px}
+.nav svg{width:17px;height:17px;opacity:.85}
+.nav .count{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.08);padding:1px 7px;border-radius:20px}
+.nav .count.r{background:#c8382e;color:#fff}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px;border-top:1px solid rgba(255,255,255,.07)}
+.side-foot .av{width:34px;height:34px}
+.side-foot b{display:block;color:#fff;font-size:13px}
+.side-foot small{color:#8fb3a4;font-size:11.5px}
+
+/* ---------- Main ---------- */
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;padding:18px 28px 0}
+.crumbs{font-size:12.5px;color:var(--ink-3)}
+.crumbs b{color:var(--ink-2);font-weight:500}
+.top-search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:340px;color:var(--ink-3)}
+.top-search input{border:0;outline:0;flex:1;font:inherit;color:var(--ink);background:transparent}
+kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink-3);background:#fafbf9}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2);position:relative}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--late);box-shadow:0 0 0 2px #fff}
+
+.head{display:flex;align-items:flex-end;gap:16px;padding:14px 28px 18px}
+.head h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;letter-spacing:-.3px;margin:0}
+.head p{margin:4px 0 0;color:var(--ink-3)}
+.head .actions{margin-left:auto;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;transition:.15s}
+.btn:hover{border-color:#cdd3cc;background:#fbfcfa}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(15,92,69,.25)}
+.btn.primary:hover{background:var(--brand-2)}
+.btn svg{width:16px;height:16px}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:14px;padding:0 28px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.kpi:hover{transform:translateY(-1px);border-color:#d5dbd4}
+.kpi.active{outline:2px solid var(--brand);outline-offset:-1px}
+.kpi .lbl{font-size:12px;color:var(--ink-3);font-weight:500;display:flex;align-items:center;gap:7px}
+.kpi .lbl i{width:8px;height:8px;border-radius:50%}
+.kpi .val{font-size:28px;font-weight:700;letter-spacing:-.6px;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.kpi .sub .up{color:var(--ok);font-weight:600}.kpi .sub .dn{color:var(--late);font-weight:600}
+.kpi.hero{background:linear-gradient(135deg,#0f5c45 0%,#0d2a21 100%);color:#fff;border:0;display:flex;align-items:center;gap:18px}
+.kpi.hero .lbl{color:#a9cbbd}.kpi.hero .sub{color:#a9cbbd}
+.ring{flex:none}
+.stack{height:6px;border-radius:6px;background:var(--line-2);margin-top:12px;display:flex;overflow:hidden}
+
+/* ---------- Toolbar ---------- */
+.toolbar{display:flex;align-items:center;gap:10px;padding:20px 28px 12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#eceee9;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:8px;color:var(--ink-2);font-weight:500;font-size:13px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:9px;border:1px dashed #cbd2ca;background:transparent;color:var(--ink-2);font-size:13px;font-weight:500}
+.chip.set{border-style:solid;background:var(--brand-soft);border-color:#b7d8c7;color:var(--brand)}
+.chip select{border:0;background:transparent;font:inherit;color:inherit;outline:0;cursor:pointer}
+.toolbar .grow{flex:1}
+.quick{display:flex;gap:6px}
+.quick button{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12.5px;color:var(--ink-2)}
+.quick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+.toggle input{display:none}
+.toggle span{width:32px;height:18px;border-radius:20px;background:#d3d8d1;position:relative;transition:.2s}
+.toggle span::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle input:checked+span{background:var(--brand)}
+.toggle input:checked+span::after{left:16px}
+
+/* ---------- Grid ---------- */
+.grid-wrap{flex:1;min-height:0;padding:0 28px 22px;display:flex}
+.grid-card{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+#grid{flex:1}
+.grid-foot{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3)}
+.grid-foot b{color:var(--ink)}
+
+/* cell renderers */
+.ag-cell{display:flex;align-items:center}
+.ag-cell>span{flex:1;min-width:0;display:flex;align-items:center}
+.act{min-width:0;display:flex;flex-direction:column;line-height:1.3;padding:2px 0}
+.act b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act small{color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{color:var(--ok);background:var(--ok-bg)}.p-run{color:var(--run);background:var(--run-bg)}
+.p-late{color:var(--late);background:var(--late-bg)}.p-todo{color:var(--todo);background:var(--todo-bg)}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;box-shadow:0 0 0 2px #fff;flex:none;line-height:1}
+.people{display:flex;align-items:center;gap:8px}
+.people .names{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.avs{display:flex}.avs .av+.av{margin-left:-8px}
+.assign{line-height:1.4;color:var(--ink-3);font-size:12.5px;border:1px dashed #cfd5ce;border-radius:20px;padding:3px 10px;background:transparent}
+.assign:hover{color:var(--brand);border-color:var(--brand)}
+.prog{display:flex;align-items:center;gap:9px;width:100%}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--line-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.prog span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2);width:34px;text-align:right}
+.due{display:flex;flex-direction:column;line-height:1.25}
+.due small{font-size:11.5px}
+.due .l{color:var(--late);font-weight:600}.due .s{color:var(--todo);font-weight:600}.due .n{color:var(--ink-3)}
+.tasks{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:12.5px}
+.tasks .mini{display:flex;gap:2px}.tasks .mini i{width:5px;height:12px;border-radius:2px;background:var(--line)}
+.tasks .mini i.d{background:var(--brand-2)}
+.row-actions{display:flex;gap:4px;opacity:0;transition:.15s}
+.ag-row-hover .row-actions{opacity:1}
+.row-actions button{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink-2)}
+.row-actions button:hover{color:var(--brand);border-color:var(--brand)}
+.row-actions svg{width:14px;height:14px}
+.muted{color:var(--ink-3)}
+
+/* group row */
+.grp{display:flex;align-items:center;gap:14px;height:100%;padding:0 18px;background:#fafbf8;border-top:1px solid var(--line);cursor:pointer;user-select:none}
+.grp .chev{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--ink-2);transition:.2s}
+.grp.closed .chev{transform:rotate(-90deg)}
+.grp .tag{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.grp b{font-size:14px}
+.grp .n{color:var(--ink-3);font-size:12.5px}
+.grp .gbar{width:140px;height:6px;border-radius:6px;background:#e7eae5;overflow:hidden}
+.grp .gbar i{display:block;height:100%;background:var(--brand-2);border-radius:6px}
+.grp .pct{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.grp .badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.grp .badge.r{color:var(--late);background:var(--late-bg)}
+.grp .badge.g{color:var(--ok);background:var(--ok-bg)}
+.grp .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.grp .add{font-size:12.5px;color:var(--brand);border:0;background:transparent;font-weight:600;opacity:0;transition:.15s}
+.grp:hover .add{opacity:1}
+
+.ag-pinned-left-cols-container .ag-row.late-row::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--late);z-index:2}
+
+/* ---------- Drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(13,42,33,.22);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:480px;background:#fff;box-shadow:-20px 0 50px rgba(13,42,33,.15);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-head{padding:22px 24px 16px;border-bottom:1px solid var(--line-2)}
+.dr-head .proj{font-size:12px;font-weight:600;color:var(--brand);letter-spacing:.4px;text-transform:uppercase}
+.dr-head h2{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;margin:6px 0 10px;line-height:1.25}
+.dr-close{position:absolute;top:18px;right:18px}
+.dr-body{flex:1;overflow:auto;padding:18px 24px}
+.dl{display:grid;grid-template-columns:120px 1fr;gap:12px 14px;font-size:13.5px;margin-bottom:22px}
+.dl dt{color:var(--ink-3)}
+.dl dd{margin:0}
+.sec{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:20px 0 10px}
+.task{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;border:1px solid var(--line-2);margin-bottom:6px}
+.task input{accent-color:var(--brand);width:16px;height:16px}
+.task.done span{text-decoration:line-through;color:var(--ink-3)}
+.add-task{display:flex;gap:8px;margin-top:8px}
+.add-task input{flex:1;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:inherit}
+.obs{background:#fafbf8;border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;color:var(--ink-2);line-height:1.5}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.tl div{position:relative;padding-bottom:14px;font-size:13px;color:var(--ink-2)}
+.tl div::before{content:"";position:absolute;left:-22px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--brand-2)}
+.tl small{display:block;color:var(--ink-3);font-size:12px}
+.dr-foot{padding:14px 24px;border-top:1px solid var(--line-2);display:flex;gap:10px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="logo"><div class="logo-mark">DI</div><div><b>Suivi DI</b><small>DSID · ANSD</small></div></div>
+    <nav class="nav">
+      <div class="nav-label">Pilotage</div>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tableau de bord</a>
+      <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Activités<span class="count" id="navCount">158</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>En retard<span class="count r" id="navLate">35</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Projets</a>
+      <div class="nav-label">Administration</div>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg>Agents & comptes<span class="count">29</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4H4zM4 10h16v10H4z"/><path d="M10 14h4"/></svg>Archives<span class="count">56</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Exports & rapports</a>
+    </nav>
+    <div class="side-foot"><span class="av" style="background:#c9a227">AD</span><div><b>Compte Administrateur</b><small>Gestionnaire</small></div></div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Division Informatique / <b>Activités</b></div>
+      <label class="top-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Rechercher une activité, un agent, une note…"><kbd>Ctrl K</kbd></label>
+      <button class="icon-btn" title="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="dot"></span></button>
+    </div>
+
+    <div class="head">
+      <div><h1>Suivi des activités</h1><p>Division Informatique — DSID / ANSD · mis à jour aujourd'hui à 09:22</p></div>
+      <div class="actions">
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4H4zM4 10h16v10H4z"/></svg>Archiver les terminées <b style="color:var(--ok)">71</b></button>
+        <button class="btn" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Exporter</button>
+        <button class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Nouvelle activité</button>
+      </div>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <div class="toolbar">
+      <div class="seg" id="viewSeg"><button class="on" data-v="projet">Par projet</button><button data-v="agent">Par agent</button><button data-v="flat">Liste</button></div>
+      <label class="chip" id="chipStatut">Statut<select id="fStatut"><option value="">Tous</option><option>En cours</option><option>En retard</option><option>Terminé</option><option>À renseigner</option></select></label>
+      <label class="chip" id="chipAgent">Agent<select id="fAgent"><option value="">Tous</option></select></label>
+      <label class="chip" id="chipProjet">Projet<select id="fProjet"><option value="">Tous</option></select></label>
+      <div class="quick" id="quick"><button data-p="all" class="on">Toutes dates</button><button data-p="m">Ce mois</button><button data-p="t">Ce trimestre</button><button data-p="y">Cette année</button></div>
+      <div class="grow"></div>
+      <label class="toggle"><input type="checkbox" id="fMine"><span></span>Mes activités</label>
+      <label class="toggle"><input type="checkbox" id="fNoDue" checked><span></span>Sans échéance</label>
+    </div>
+
+    <div class="grid-wrap"><div class="grid-card"><div id="grid"></div>
+      <div class="grid-foot"><span><b id="shown">0</b> activités affichées</span><span id="selInfo"></span><span style="margin-left:auto">Astuce : cliquez sur une ligne pour ouvrir le détail · double-cliquez une cellule pour la modifier</span></div>
+    </div></div>
+  </main>
+</div>
+
+<!-- Drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-head"><button class="icon-btn dr-close" id="drClose">✕</button><div class="proj" id="drProj"></div><h2 id="drTitle"></h2><div id="drStatus"></div></div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot"><button class="btn">Historique complet</button><button class="btn primary">Enregistrer</button></div>
+</aside>
+
+<script>
+/* ================= Données de démonstration ================= */
+const TODAY = new Date('2026-12-03');
+const AGENTS = [
+  ['Doudou COLY','#0f5c45'],['Moustapha DIOP','#2f6fdb'],['Massogui CISSE','#a14fd1'],['Bourama MANE','#c26a12'],
+  ['Moussa SOUNG','#c8382e'],['Cheikh S. BADIANE','#127b8a'],['Astou CISSE','#d1497a'],['Abdou DEME','#5a6b20'],['Baye Demba DIACK','#40508f']
+];
+const COLOR = Object.fromEntries(AGENTS);
+const PROJ_COLOR = {ANA:'#0f5c45',ANPEJ:'#2f6fdb','BACKUPS OVF':'#6b7280','e-NINEA':'#c26a12','SISEP / PHASAOC':'#a14fd1','Forum Données 2026':'#c9a227','Ëttu ANSD':'#127b8a','Infrastructure':'#40508f'};
+const RAW = [
+ ['ANA','Mise à jour du site Web institutionnel de l\'ANA',['Moustapha DIOP'],[], '2026-06-02','2026-07-31',null,100,'Site livré et validé par l\'ANA.',[1,1,1]],
+ ['ANA','Finalisation Plateforme SISE',['Doudou COLY'],['Massogui CISSE'],'2026-05-15','2026-07-31',null,100,'',[1,1]],
+ ['ANA','Développement application mobile de collecte',['Massogui CISSE'],['Doudou COLY'],'2026-07-01',null,'2026-09-29',35,'Échange avec ANA pour avoir le questionnaire définitif.',[1,0,0,0]],
+ ['ANPEJ','Mise en place de la plateforme SIME',['Bourama MANE'],[], '2026-09-01',null,null,20,'',[]],
+ ['ANPEJ','Marché de mise en place d\'un Call Center',['Moussa SOUNG'],['Abdou DEME'],'2026-08-01','2026-10-31','2026-10-31',45,'DAO en attente de validation DCMP.',[1,1,0]],
+ ['ANPEJ','Marché de câblage intelligent des locaux de l\'ANPEJ',['Moussa SOUNG'],[], '2026-08-01','2026-10-31','2026-10-31',30,'',[1,0,0,0]],
+ ['BACKUPS OVF','Politique de sauvegarde des serveurs OVF',['Cheikh S. BADIANE'],['Astou CISSE'],'2026-11-02',null,'2026-12-20',10,'',[0,0,0]],
+ ['e-NINEA','Refonte UI/UX du portail e-NINEA',['Doudou COLY'],['Astou CISSE'],'2026-09-15',null,'2026-12-15',70,'Maquettes validées, intégration en cours.',[1,1,1,0,0]],
+ ['e-NINEA','API REST d\'immatriculation et bascule paiement DGID',['Doudou COLY','Abdou DEME'],[], '2026-10-01',null,'2027-01-31',40,'Bascule Diotali → DGID planifiée.',[1,1,0,0,0]],
+ ['e-NINEA','Recette fonctionnelle avec la DGID',['Astou CISSE'],['Doudou COLY'],null,null,'2026-11-28',0,'',[]],
+ ['SISEP / PHASAOC','Module de suivi des indicateurs',['Doudou COLY'],['Bourama MANE'],'2026-06-01',null,'2026-12-31',80,'',[1,1,1,1,0]],
+ ['SISEP / PHASAOC','Tableau de bord bailleurs',['Bourama MANE'],[], '2026-10-10',null,'2026-11-30',55,'Attente des données S2.',[1,1,0]],
+ ['Forum Données 2026','Portail d\'inscription et badges QR',['Doudou COLY','Moustapha DIOP'],['Baye Demba DIACK'],'2026-09-01','2026-11-25','2026-11-22',100,'Forum tenu du 23 au 25 nov.',[1,1,1,1]],
+ ['Forum Données 2026','Contrôle d\'accès et statistiques de présence',['Moustapha DIOP'],[], '2026-10-15','2026-11-25','2026-11-22',100,'',[1,1]],
+ ['Ëttu ANSD','Évolutions de la plateforme Ëttu ANSD',['Doudou COLY'],['Cheikh S. BADIANE'],'2026-11-01',null,'2027-02-28',15,'',[1,0,0,0]],
+ ['Infrastructure','Renouvellement des certificats SSL',['Cheikh S. BADIANE'],[], '2026-11-20',null,'2026-12-08',60,'',[1,1,0]],
+ ['Infrastructure','Migration messagerie vers nouveau serveur',['Abdou DEME'],['Baye Demba DIACK'],'2026-10-01',null,'2026-11-15',50,'Problème DNS à résoudre.',[1,1,0,0]],
+ ['Infrastructure','Inventaire du parc informatique 2026',['Baye Demba DIACK'],['Astou CISSE'],'2026-11-10',null,null,25,'',[1,0,0]],
+];
+const fmt = d => d ? d.split('-').reverse().join('/') : '';
+const daysTo = d => Math.round((new Date(d) - TODAY)/864e5);
+const DATA = RAW.map((r,i)=>{
+  const [projet,activite,resp,appui,debut,fin,echeance,avancement,obs,tasks]=r;
+  let statut = avancement>=100 ? 'Terminé' : (!debut && !echeance ? 'À renseigner' : (echeance && daysTo(echeance)<0 ? 'En retard' : 'En cours'));
+  return {id:i+1,projet,activite,resp,appui,debut,fin,echeance,avancement,obs,tasks,statut,supervision:i%3?'Bourama MANE':'Oumar FALL',maj:'2026-12-0'+(1+i%3)};
+});
+const initials = n => n.split(' ').filter(Boolean).map(s=>s[0]).slice(0,2).join('').toUpperCase();
+const av = n => `<span class="av" style="background:${COLOR[n]||'#888'}" title="${n}">${initials(n)}</span>`;
+const PILL = {'Terminé':'p-ok','En cours':'p-run','En retard':'p-late','À renseigner':'p-todo'};
+
+/* ================= État & filtres ================= */
+const state = {view:'projet', collapsed:new Set(), q:'', statut:'', agent:'', projet:'', mine:false, noDue:true, period:'all'};
+const ME = 'Doudou COLY';
+function inPeriod(d){
+  if(state.period==='all') return true;
+  if(!d) return state.noDue;
+  const x=new Date(d), y=TODAY.getFullYear(), m=TODAY.getMonth();
+  if(state.period==='y') return x.getFullYear()===y;
+  if(state.period==='m') return x.getFullYear()===y && x.getMonth()===m;
+  const q=Math.floor(m/3); return x.getFullYear()===y && Math.floor(x.getMonth()/3)===q;
+}
+function filtered(){
+  const q=state.q.toLowerCase();
+  return DATA.filter(r=>{
+    if(q && !JSON.stringify(r).toLowerCase().includes(q)) return false;
+    if(state.statut && r.statut!==state.statut) return false;
+    if(state.agent && !r.resp.includes(state.agent) && !r.appui.includes(state.agent)) return false;
+    if(state.projet && r.projet!==state.projet) return false;
+    if(state.mine && !r.resp.includes(ME) && !r.appui.includes(ME)) return false;
+    if(!state.noDue && !r.echeance && !r.fin) return false;
+    return inPeriod(r.echeance||r.fin);
+  });
+}
+function buildRows(){
+  const rows=filtered();
+  document.getElementById('shown').textContent=rows.length;
+  if(state.view==='flat') return rows;
+  const key = state.view==='projet' ? r=>[r.projet] : r=>r.resp;
+  const groups=new Map();
+  rows.forEach(r=>key(r).forEach(k=>{ if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(r); }));
+  const out=[];
+  [...groups.keys()].sort((a,b)=>a.localeCompare(b,'fr')).forEach(k=>{
+    const g=groups.get(k), avg=Math.round(g.reduce((s,r)=>s+r.avancement,0)/g.length);
+    out.push({__group:true,id:'g-'+k,key:k,count:g.length,avg,late:g.filter(r=>r.statut==='En retard').length,done:g.filter(r=>r.statut==='Terminé').length});
+    if(!state.collapsed.has(k)) g.forEach(r=>out.push({...r,__gkey:k,id:r.id+'-'+k}));
+  });
+  return out;
+}
+
+/* ================= KPI ================= */
+function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/><circle cx="34" cy="34" r="${r}" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 34 34)"/><text x="34" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Inter">${p}%</text></svg>`;}
+function renderKpis(){
+  const all=DATA, n=s=>all.filter(r=>r.statut===s).length;
+  const avg=Math.round(all.reduce((s,r)=>s+r.avancement,0)/all.length);
+  const k=[['En cours',n('En cours'),'var(--run)','+4 cette semaine','up'],['En retard',n('En retard'),'var(--late)','+2 depuis lundi','dn'],['Terminé',n('Terminé'),'var(--ok)','à archiver','n'],['À renseigner',n('À renseigner'),'var(--todo)','dates manquantes','n']];
+  document.getElementById('kpis').innerHTML =
+   `<div class="kpi hero" data-s="">${ring(avg)}<div><div class="lbl">Avancement global</div><div class="val">${all.length} <span style="font-size:15px;font-weight:500;color:#a9cbbd">activités</span></div><div class="sub">${new Set(all.map(r=>r.projet)).size} projets · 56 archivées</div></div></div>`+
+   k.map(([l,v,c,s,t])=>`<div class="kpi ${state.statut===l?'active':''}" data-s="${l}"><div class="lbl"><i style="background:${c}"></i>${l}</div><div class="val">${v}</div><div class="sub"><span class="${t}">${s}</span></div><div class="stack"><i style="width:${v/all.length*100}%;background:${c}"></i></div></div>`).join('');
+  document.querySelectorAll('.kpi').forEach(el=>el.onclick=()=>{state.statut = state.statut===el.dataset.s?'':el.dataset.s; document.getElementById('fStatut').value=state.statut; refresh();});
+}
+
+/* ================= Renderers ================= */
+const R = {
+  activite: p => `<div class="act"><b>${p.data.activite}</b><small>${p.data.obs||'<span class="muted">Aucune observation</span>'}</small></div>`,
+  resp: p => `<div class="people"><span class="avs">${p.value.map(av).join('')}</span><span class="names">${p.value.join(', ')}</span></div>`,
+  appui: p => p.value.length ? `<span class="avs">${p.value.map(av).join('')}</span>` : `<button class="assign">+ désigner</button>`,
+  statut: p => `<span class="pill ${PILL[p.value]}">${p.value}</span>`,
+  prog: p => { const c = p.data.statut==='En retard'?'var(--late)':p.value>=100?'var(--ok)':'var(--brand-2)'; return `<div class="prog"><div class="bar"><i style="width:${p.value}%;background:${c}"></i></div><span>${p.value}%</span></div>`; },
+  due: p => { if(!p.value) return '<span class="muted">—</span>'; const d=daysTo(p.value), done=p.data.statut==='Terminé';
+      const s = done?'<small class="n">clôturée</small>': d<0?`<small class="l">${-d} j de retard</small>`: d<=14?`<small class="s">dans ${d} j</small>`:`<small class="n">dans ${d} j</small>`;
+      return `<div class="due"><span>${fmt(p.value)}</span>${s}</div>`; },
+  date: p => p.value ? fmt(p.value) : '<span class="muted">—</span>',
+  tasks: p => { const t=p.value; if(!t.length) return '<span class="muted">—</span>'; const d=t.filter(Boolean).length; return `<span class="tasks"><span class="mini">${t.map(x=>`<i class="${x?'d':''}"></i>`).join('')}</span>${d}/${t.length}</span>`; },
+  actions: () => `<div class="row-actions"><button title="Historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button title="Archiver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4H4zM4 10h16v10H4z"/><path d="M10 14h4"/></svg></button></div>`,
+};
+function groupRenderer(p){
+  const g=p.data, el=document.createElement('div');
+  const isProj = state.view==='projet', col = isProj?(PROJ_COLOR[g.key]||'#555'):(COLOR[g.key]||'#555');
+  el.className='grp'+(state.collapsed.has(g.key)?' closed':'');
+  el.innerHTML=`<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+   <span class="tag" style="background:${col};${isProj?'':'border-radius:50%'}">${initials(g.key)}</span>
+   <b>${g.key}</b><span class="n">${g.count} activité${g.count>1?'s':''}</span>
+   <span class="gbar"><i style="width:${g.avg}%"></i></span><span class="pct">${g.avg} %</span>
+   ${g.late?`<span class="badge r">${g.late} en retard</span>`:''}${g.done===g.count?'<span class="badge g">Tout terminé</span>':''}
+   <span class="right"><button class="add">+ Ajouter une activité</button></span>`;
+  el.onclick=e=>{ if(e.target.closest('.add')) return; state.collapsed.has(g.key)?state.collapsed.delete(g.key):state.collapsed.add(g.key); refresh(false); };
+  return el;
+}
+
+/* ================= AG Grid ================= */
+if (agGrid.ModuleRegistry && agGrid.AllCommunityModule) agGrid.ModuleRegistry.registerModules([agGrid.AllCommunityModule]);
+const theme = agGrid.themeQuartz.withParams({
+  fontFamily:'Inter, system-ui, sans-serif', fontSize:13.5, accentColor:'#0f5c45',
+  foregroundColor:'#14201b', backgroundColor:'#ffffff', borderColor:'#eef0ec',
+  headerBackgroundColor:'#ffffff', headerTextColor:'#8a968f', headerFontWeight:600, headerFontSize:12,
+  rowHoverColor:'#f6f9f6', selectedRowBackgroundColor:'#eaf4ee', wrapperBorder:false, wrapperBorderRadius:0,
+  columnBorder:false, headerColumnBorder:false, headerColumnResizeHandleColor:'#dfe3de', cellHorizontalPadding:14,
+  checkboxCheckedBackgroundColor:'#0f5c45', checkboxCheckedBorderColor:'#0f5c45'
+});
+const cols = [
+  {field:'projet', headerName:'Projet', width:150, hide:true, cellRenderer:p=>`<span class="pill" style="color:${PROJ_COLOR[p.value]};background:${PROJ_COLOR[p.value]}14">${p.value}</span>`},
+  {field:'activite', headerName:'Activité', flex:1, minWidth:320, pinned:'left', cellRenderer:R.activite, editable:true, cellEditor:'agTextCellEditor', valueParser:p=>p.newValue},
+  {field:'resp', headerName:'Responsables', width:220, cellRenderer:R.resp, sortable:true, comparator:(a,b)=>a[0].localeCompare(b[0])},
+  {field:'appui', headerName:'Appui', width:120, cellRenderer:R.appui, sortable:false},
+  {field:'statut', headerName:'Statut', width:140, cellRenderer:R.statut, editable:true, cellEditor:'agSelectCellEditor', cellEditorParams:{values:['En cours','En retard','Terminé','À renseigner']}},
+  {field:'avancement', headerName:'Avancement', width:160, cellRenderer:R.prog, editable:true, cellEditor:'agNumberCellEditor', cellEditorParams:{min:0,max:100}},
+  {field:'echeance', headerName:'Échéance', width:140, cellRenderer:R.due},
+  {field:'debut', headerName:'Début', width:110, cellRenderer:R.date},
+  {field:'fin', headerName:'Fin', width:110, cellRenderer:R.date},
+  {field:'tasks', headerName:'Tâches', width:130, cellRenderer:R.tasks, sortable:false},
+  {field:'supervision', headerName:'Supervision', width:150},
+  {field:'maj', headerName:'Mis à jour', width:120, cellRenderer:R.date},
+  {headerName:'', width:84, pinned:'right', sortable:false, resizable:false, cellRenderer:R.actions},
+];
+const gridOptions = {
+  theme, columnDefs: cols, rowData: [],
+  defaultColDef:{sortable:true, resizable:true, suppressHeaderMenuButton:true},
+  rowHeight:58, headerHeight:44,
+  getRowId:p=>String(p.data.id),
+  getRowHeight:p=>p.data.__group?52:58,
+  isFullWidthRow:p=>!!p.rowNode.data?.__group,
+  fullWidthCellRenderer:groupRenderer,
+  selectionColumnDef:{pinned:'left', width:52},
+  rowSelection:{mode:'multiRow', checkboxes:p=>!p.data?.__group, headerCheckbox:true, isRowSelectable:n=>!n.data.__group, enableClickSelection:false},
+  rowClassRules:{'late-row':p=>p.data?.statut==='En retard'},
+  animateRows:true, suppressCellFocus:false, singleClickEdit:false,
+  postSortRows:p=>{ // garde les lignes sous leur en-tête de groupe
+    if(state.view==='flat') return;
+    const nodes=p.nodes, heads=nodes.filter(n=>n.data.__group), map={};
+    nodes.forEach(n=>{ if(!n.data.__group){(map[n.data.__gkey]??=[]).push(n);} });
+    heads.sort((a,b)=>a.data.key.localeCompare(b.data.key,'fr'));
+    nodes.length=0; heads.forEach(h=>{nodes.push(h); (map[h.data.key]||[]).forEach(n=>nodes.push(n));});
+  },
+  onCellClicked:e=>{ if(e.data.__group || e.colDef.editable || e.event.target.closest('button,.ag-checkbox-input-wrapper,.ag-selection-checkbox')) return; openDrawer(e.data); },
+  onSelectionChanged:e=>{ const n=e.api.getSelectedRows().length; document.getElementById('selInfo').innerHTML = n?`· <b>${n}</b> sélectionnée${n>1?'s':''}`:''; },
+  onCellValueChanged:e=>{ const r=DATA.find(x=>x.id===e.data.id); Object.assign(r,{[e.colDef.field]:e.newValue}); renderKpis(); },
+  localeText:{noRowsToShow:'Aucune activité ne correspond à ces filtres'},
+};
+const api = agGrid.createGrid(document.getElementById('grid'), gridOptions);
+
+function refresh(kpi=true){
+  api.setGridOption('columnDefs', cols.map(c=>c.field==='projet'?{...c,hide:state.view==='projet'}:c));
+  api.setGridOption('rowData', buildRows());
+  if(kpi) renderKpis();
+  [['chipStatut',state.statut],['chipAgent',state.agent],['chipProjet',state.projet]].forEach(([id,v])=>document.getElementById(id).classList.toggle('set',!!v));
+}
+
+/* ================= Drawer ================= */
+function openDrawer(r){
+  document.getElementById('drProj').textContent=r.projet;
+  document.getElementById('drTitle').textContent=r.activite;
+  document.getElementById('drStatus').innerHTML=`<span class="pill ${PILL[r.statut]}">${r.statut}</span> <span class="muted" style="margin-left:8px">${r.avancement} % réalisé</span>`;
+  const tasks = r.tasks.length ? r.tasks.map((d,i)=>`<label class="task ${d?'done':''}"><input type="checkbox" ${d?'checked':''}><span>Tâche ${i+1} — ${['Cadrage','Développement','Tests','Recette','Mise en production'][i]||'Suivi'}</span></label>`).join('') : '<p class="muted">Aucune tâche pour le moment — facultatif.</p>';
+  document.getElementById('drBody').innerHTML=`
+    <dl class="dl">
+      <dt>Responsables</dt><dd><div class="people"><span class="avs">${r.resp.map(av).join('')}</span>${r.resp.join(', ')}</div></dd>
+      <dt>Appui</dt><dd>${r.appui.length?r.appui.join(', '):'<button class="assign">+ désigner</button>'}</dd>
+      <dt>Supervision</dt><dd>${r.supervision}</dd>
+      <dt>Période</dt><dd>${fmt(r.debut)||'—'} → ${fmt(r.fin)||'—'}</dd>
+      <dt>Échéance</dt><dd>${fmt(r.echeance)||'—'}</dd>
+      <dt>Avancement</dt><dd><div class="prog"><div class="bar"><i style="width:${r.avancement}%;background:var(--brand-2)"></i></div><span>${r.avancement}%</span></div></dd>
+    </dl>
+    <div class="sec">Tâches</div>${tasks}
+    <div class="add-task"><input placeholder="Ajouter une tâche, puis Entrée"><button class="btn">Ajouter</button></div>
+    <div class="sec">Observations</div><div class="obs">${r.obs||'<span class="muted">Aucune observation saisie.</span>'}</div>
+    <div class="sec">Activité récente</div>
+    <div class="tl"><div>Avancement passé à ${r.avancement} %<small>${r.resp[0]} · ${fmt(r.maj)}</small></div><div>Statut : ${r.statut}<small>Système · ${fmt(r.maj)}</small></div><div>Activité créée<small>Compte Administrateur · ${fmt(r.debut)||'—'}</small></div></div>`;
+  document.getElementById('drawer').classList.add('on'); document.getElementById('scrim').classList.add('on');
+}
+const closeDrawer=()=>{document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on');};
+document.getElementById('drClose').onclick=closeDrawer; document.getElementById('scrim').onclick=closeDrawer;
+
+/* ================= Wiring ================= */
+const fill=(id,arr)=>document.getElementById(id).insertAdjacentHTML('beforeend',arr.map(v=>`<option>${v}</option>`).join(''));
+fill('fAgent',AGENTS.map(a=>a[0])); fill('fProjet',[...new Set(DATA.map(r=>r.projet))]);
+const on=(id,ev,fn)=>document.getElementById(id).addEventListener(ev,fn);
+on('q','input',e=>{state.q=e.target.value;refresh(false);});
+on('fStatut','change',e=>{state.statut=e.target.value;refresh();});
+on('fAgent','change',e=>{state.agent=e.target.value;refresh(false);});
+on('fProjet','change',e=>{state.projet=e.target.value;refresh(false);});
+on('fMine','change',e=>{state.mine=e.target.checked;refresh(false);});
+on('fNoDue','change',e=>{state.noDue=e.target.checked;refresh(false);});
+on('exportBtn','click',()=>api.exportDataAsCsv({fileName:'suivi-activites-DI.csv',shouldRowBeSkipped:p=>p.node.data.__group}));
+document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#viewSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');state.view=b.dataset.v;state.collapsed.clear();refresh(false);});
+document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#quick button').forEach(x=>x.classList.remove('on'));b.classList.add('on');state.period=b.dataset.p;refresh(false);});
+document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('q').focus();} if(e.key==='Escape') closeDrawer(); });
+refresh();
+</script>
+</body>
+</html>

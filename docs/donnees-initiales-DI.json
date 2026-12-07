@@ -1,0 +1,4396 @@
+{
+ "source": "Fiche_Diligences_Activités_DI_28Fev2025.xlsx",
+ "date_fiche": "2025-02-28",
+ "notes": [
+  "Noms des agents normalisés (variantes fusionnées)",
+  "Statuts normalisés : Non entamé, En cours, En attente, Terminé, Abandonné, À renseigner",
+  "'appui' = agents en appui (mentions '(Appui : …)' / '(Déploiement : …)' dans la fiche)",
+  "'organigramme' : unités et chefs confirmés le 30/11/2026",
+  "'unite' = null : agent pas encore affecté à un bureau (à faire dans l'appli, page 'Agents non affectés')",
+  "'unites_associees' = unités partenaires d'une activité (ex. division RSSI)",
+  "RSSI, « Stagiaire DI » et « Équipe développeurs » retirés des agents (pas des personnes) ; leurs mentions sont reportées en unité associée ou en observation"
+ ],
+ "organigramme": [
+  {
+   "code": "DSID",
+   "nom": "Direction des Systèmes d'Information et de la Diffusion",
+   "type": "direction",
+   "parent": null,
+   "chef": "oumar-fall"
+  },
+  {
+   "code": "DI",
+   "nom": "Division Informatique",
+   "type": "division",
+   "parent": "DSID",
+   "chef": "bourama-mane"
+  },
+  {
+   "code": "RSSI",
+   "nom": "RSSI (nom complet à confirmer)",
+   "type": "division",
+   "parent": "DSID",
+   "chef": null
+  },
+  {
+   "code": "BDSI",
+   "nom": "Bureau des Données et Solutions Informatiques",
+   "type": "bureau",
+   "parent": "DI",
+   "chef": "baye-demba-diack"
+  },
+  {
+   "code": "BTDE",
+   "nom": "Bureau de Traitement des Données d'Enquête",
+   "type": "bureau",
+   "parent": "DI",
+   "chef": "massogui-cisse"
+  },
+  {
+   "code": "BARI",
+   "nom": "Bureau d'Assistance et du Réseau Informatique",
+   "type": "bureau",
+   "parent": "DI",
+   "chef": "moussa-soung"
+  }
+ ],
+ "agents": [
+  {
+   "id": "abdou-deme",
+   "nom": "Abdou DEME",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "abdou-sarr",
+   "nom": "Abdou SARR",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "abdoul-ndiaye",
+   "nom": "Abdoul NDIAYE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "alioune-ba",
+   "nom": "Alioune BA",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "amadou-sall",
+   "nom": "Amadou SALL",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "aminata-ngom",
+   "nom": "Aminata NGOM",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "assietou-diagne",
+   "nom": "Assiétou DIAGNE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "astou-cisse",
+   "nom": "Astou CISSE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "baye-demba-diack",
+   "nom": "Baye Demba DIACK",
+   "role": "chef_bureau",
+   "unite": "BDSI"
+  },
+  {
+   "id": "bourama-mane",
+   "nom": "Bourama MANE",
+   "role": "chef_division",
+   "unite": "DI"
+  },
+  {
+   "id": "cheikh-souleymane-badiane",
+   "nom": "Cheikh Souleymane BADIANE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "dame-savare",
+   "nom": "Dame SAVARE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "doudou-coly",
+   "nom": "Doudou COLY",
+   "role": "agent",
+   "unite": "BTDE"
+  },
+  {
+   "id": "fode-diedhiou",
+   "nom": "Fodé DIEDHIOU",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "francois-diouf",
+   "nom": "François DIOUF",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "lamine-diatta",
+   "nom": "Lamine DIATTA",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "mamadou-ka",
+   "nom": "Mamadou KA",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "massogui-cisse",
+   "nom": "Massogui CISSE",
+   "role": "chef_bureau",
+   "unite": "BTDE"
+  },
+  {
+   "id": "mbaye-minty-toure",
+   "nom": "Mbaye Minty TOURE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "mouhammed-mbengue",
+   "nom": "Mouhammed MBENGUE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "moussa-soung",
+   "nom": "Moussa SOUNG",
+   "role": "chef_bureau",
+   "unite": "BARI"
+  },
+  {
+   "id": "moustapha-diop",
+   "nom": "Moustapha DIOP",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "ndeye-anta-gueye",
+   "nom": "Ndeye Anta GUEYE",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "oumar-fall",
+   "nom": "Oumar FALL",
+   "role": "directeur",
+   "unite": "DSID"
+  },
+  {
+   "id": "pape-babacar-diop",
+   "nom": "Pape Babacar DIOP",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "samba-diack",
+   "nom": "Samba DIACK",
+   "role": "agent",
+   "unite": null
+  },
+  {
+   "id": "sorou-niang",
+   "nom": "Sorou NIANG",
+   "role": "agent",
+   "unite": null
+  }
+ ],
+ "activites": [
+  {
+   "id": "a001",
+   "projet": "ODP Regional THIES",
+   "activite": "Mise en place des TDR",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a002",
+   "projet": "ODP Regional THIES",
+   "activite": "Validaiton des TDR en interne",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-03-06",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a003",
+   "projet": "ODP Regional THIES",
+   "activite": "Mise en place du processus de recrutement du développeur",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a004",
+   "projet": "ODP Regional THIES",
+   "activite": "Lancement de l'avis",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a005",
+   "projet": "ODP Regional THIES",
+   "activite": "Transmission à la BAD",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a006",
+   "projet": "ODP Regional THIES",
+   "activite": "Recrutement du développeur",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a007",
+   "projet": "ODP Regional THIES",
+   "activite": "Information du CRSD Thies",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a008",
+   "projet": "ODP Regional THIES",
+   "activite": "Mise en place du comité Directeur",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a009",
+   "projet": "ODP Regional THIES",
+   "activite": "Mise en place de l'équipe des contributeurs",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a010",
+   "projet": "ODP Regional THIES",
+   "activite": "Atelier de présentation de la plateforme aux contributeurs",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a011",
+   "projet": "ODP Regional THIES",
+   "activite": "Atelier de saisie des données",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a012",
+   "projet": "ODP Regional THIES",
+   "activite": "Atelier de diffusion des données",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a013",
+   "projet": "ODP Regional Tamba",
+   "activite": "Faire le point avec DAR",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a014",
+   "projet": "ODP Regional Tamba",
+   "activite": "Planifier les activités de lancement dans les régions",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-03-06",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a015",
+   "projet": "ODP Regional Tamba",
+   "activite": "intégration des remarques des locaux",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a016",
+   "projet": "ODP Regional Tamba",
+   "activite": "Lancement de la diffusion dans Tamba",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a017",
+   "projet": "MISE EN PRODUCTION ODP V2",
+   "activite": "Mise en œuvre de l'ODP V2",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a018",
+   "projet": "MISE EN PRODUCTION ODP V2",
+   "activite": "Faire le point avec Elh Malick Gueye",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a019",
+   "projet": "MISE EN PRODUCTION ODP V2",
+   "activite": "Test et validation en interne de l'ODP V2",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a020",
+   "projet": "AGRIDATA",
+   "activite": "Intégration des remarques issues de la rencontre du 25 sept 2024",
+   "responsables": [
+    "ndeye-anta-gueye"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a021",
+   "projet": "AGRIDATA",
+   "activite": "Le formulaire de collecte de données est finalisé et déjà déployé",
+   "responsables": [
+    "ndeye-anta-gueye"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Abandonné",
+   "motif": "Par la GIZ",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a022",
+   "projet": "AGRIDATA",
+   "activite": "Atelier d'archivage et de lancement du prix Agridata",
+   "responsables": [
+    "ndeye-anta-gueye"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En attente",
+   "motif": "En attente des TDR (IPAR)",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a023",
+   "projet": "DATA4NOW",
+   "activite": "Préparatif de la formation du 03 et 4 octobre",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a024",
+   "projet": "DATA4NOW",
+   "activite": "préparation de l'environnement de travail",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a025",
+   "projet": "DATA4NOW",
+   "activite": "Execution et test des code sous R",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a026",
+   "projet": "DATA4NOW",
+   "activite": "déroulement de la formation",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a027",
+   "projet": "DATA4NOW",
+   "activite": "nettoyage des données de test",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a028",
+   "projet": "DATA4NOW",
+   "activite": "mise en place d'un planning d'utilisation de la plateforme",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a029",
+   "projet": "DATA4NOW",
+   "activite": "Envoyer un mail de rappel, attente documentation de Aristide sur Kubernetes",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-02-17",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a030",
+   "projet": "DATA4NOW",
+   "activite": "Formation des agents de la BU",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-03-15",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a031",
+   "projet": "DATA4NOW",
+   "activite": "Déploiement de la deuxiéme version de la plateforme avec kubernetes",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-02-19",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a032",
+   "projet": "DATA4NOW",
+   "activite": "Mise en place d'un script permettant de se connecter sur minio afin de faire les traitements à partir du Notebook Stata",
+   "responsables": [
+    "cheikh-souleymane-badiane",
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-01-14",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a033",
+   "projet": "DATA4NOW",
+   "activite": "Tester l'ensemble des scripts permettant d'accéder les bases de données sur l'interface agents BU",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-02-14",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a034",
+   "projet": "DATA4NOW",
+   "activite": "Accès DATA4NOW au Gran Public (Page d'accueil, creation de compte, authentification, accès Data4Now)",
+   "responsables": [
+    "mamadou-ka"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a035",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Mise en place du formulaire d'information",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a036",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Accès aux différentes pages de la plateforme (Tout sur l'ancienne version)",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a037",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Accès aux jeux de données de Data4Now",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a038",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Implémentation des scripts de chargement pour chaque jeu données (Aide)",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a039",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Accès à data4Now depuis la plateforme CAD",
+   "responsables": [],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a040",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Changement du Design du formulaire et des différentes pages",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [
+    "fode-diedhiou"
+   ],
+   "echeance": "2025-03-07",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a041",
+   "projet": "PLATEFORME CENTRE D'ACCES AUX DONNEES (CAD)",
+   "activite": "Correction des liens de redirection",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [
+    "amadou-sall"
+   ],
+   "echeance": "2025-03-07",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a042",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Prérequis",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-08-14",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a043",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "CRUD Projets",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-08-14",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a044",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Suivi des projets",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-11-20",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a045",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "CRUD Activités",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-08-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a046",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Suivi des activités",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-10-15",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a047",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "CRUD Tâches",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-11-15",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a048",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Suivi des tâches",
+   "responsables": [
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2024-11-20",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a049",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Tableau de bord pour tous les profils",
+   "responsables": [
+    "assietou-diagne",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2025-03-05",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a050",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Elertes sur la plateforme",
+   "responsables": [
+    "assietou-diagne",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2025-03-05",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a051",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Envoi mail de notification",
+   "responsables": [
+    "assietou-diagne",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2025-03-05",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a052",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Intégration d'une fonctionnalité de suivi des dilligences",
+   "responsables": [
+    "assietou-diagne",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a053",
+   "projet": "Développement du module de suivi des projets de l’Intranet ETTU ANSD",
+   "activite": "Suivi sur un calendrier",
+   "responsables": [
+    "assietou-diagne",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a054",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Prérequis",
+   "responsables": [
+    "astou-cisse",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a055",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Expressions de besoins (CRUD)",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a056",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Validation des demandes",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a057",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Plan des passation de marchés (CRUD)",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a058",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Montages des dossiers de marché (CRUD)",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a059",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Suivi des dossiers de marché",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a060",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Publication ou invitation",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a061",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Intégration du CG dans le circuit de validation des expressions de besoin",
+   "responsables": [],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a062",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Permettre des aller-retour entre DAGRH et CPM pour les revues juridiques",
+   "responsables": [],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a063",
+   "projet": "Développement du module de gestion des marchés de l’Intranet ETTU ANSD",
+   "activite": "Ouverture des plis de marché",
+   "responsables": [
+    "astou-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "Processus à définir avec la DAGRH et la CPM après la présentation de la 1e phase",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a064",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Paramétrages",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a065",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Gestions des demandes",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a066",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Gestion des approvisionnements",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a067",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Gestion des affectations de matériel",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a068",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Gestion des retours de matériels",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a069",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Gestion des sorties de stock",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a070",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Suivi, Tableau de bord",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a071",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Suivi des licences des logiciels",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "Processus à définir avec le BARI",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a072",
+   "projet": "Développement du module de gestion du matériel de l’Intranet ETTU ANSD",
+   "activite": "Importation des resultats d l'inventaire matériels",
+   "responsables": [
+    "francois-diouf",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a073",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Ajout d'un module de gestion du crédit téléphonique sur ËTTU ANSD",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a074",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Fonctionnalité d'approvisionnement du crédit par projet (Enregister les lignes de crédit disponibles par projet)",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a075",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Fonctionnalité de demande de crédit",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a076",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Mise en oeuvre du circuit de validation des demandes de crédit",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a077",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Fonctionnalité de téléchargement de la liste des bénéficiaires pour chaque demande validée",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a078",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Possibilté d'emprunt dans la ligne d'un autre projet que celui du demandeur pour faire les rechargements",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a079",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Tableau de bord de suivi, statistiques sur le crédit",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a080",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Prévoir les envois de mails d'alerte dans tout le circuit",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-04-30",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a081",
+   "projet": "Module de gestion du crédit téléphonique ETTU ANSD",
+   "activite": "Test de la version existante par DAGRH (mail et guide d'utilisation à envoyer)",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-03-07",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a082",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "Afficher le pointage badge sur ËTTU ANSD",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a083",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "Afficher le pointage reconnaissance faciale sur ËTTU ANSD",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a084",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "Intégrer les congés/permissions et missions sur l'affichage du pointage",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a085",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "Consultation solde restaurant pour chaque agent",
+   "responsables": [
+    "samba-diack"
+   ],
+   "appui": [
+    "assietou-diagne"
+   ],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a086",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "module ADIS : Gestion des adhésions",
+   "responsables": [
+    "samba-diack"
+   ],
+   "appui": [
+    "assietou-diagne"
+   ],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a087",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "module ADIS : Gestion des cotisations mensuelles",
+   "responsables": [
+    "samba-diack"
+   ],
+   "appui": [
+    "assietou-diagne"
+   ],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a088",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "module ADIS : Gestion des prêts",
+   "responsables": [
+    "samba-diack"
+   ],
+   "appui": [
+    "assietou-diagne"
+   ],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a089",
+   "projet": "Module de suivi des pointages ETTU ANSD",
+   "activite": "Suivi et corrections des bugs",
+   "responsables": [
+    "baye-demba-diack"
+   ],
+   "appui": [],
+   "echeance": "2025-03-07",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a090",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Récupération du code sur Git - intranet",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a091",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Importation de la base de données - intranet",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a092",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Création de la branche de tests - intranet/for_tests/tests_inventaire",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a093",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Ajout du module dans ËTTU ANSD - sidebar",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a094",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Récupération des données d'inventaire",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a095",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Création table \"inventaire_immobilisations\" dans intranet et importation des données",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a096",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Visualisation des données de d'inventaire - datatable",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a097",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Création de la fiche d'inventaire individuelle et gestion de l'exportation PDF",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a098",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Création des PV de recensement",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a099",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Gestion des rôles et privilèges",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a100",
+   "projet": "MODULE DE GESTION DES INVENTAIRES - ËTTU ANSD",
+   "activite": "Ajout de la signature des agents affectaires",
+   "responsables": [
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a101",
+   "projet": "Module de gestion du Carburant ETTU ANSD",
+   "activite": "Fonctionnalité d'enregistrement des acquisitions de carburants",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a102",
+   "projet": "Module de gestion du Carburant ETTU ANSD",
+   "activite": "Module de gestion des demandes de rechargement de carburant",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a103",
+   "projet": "Module de gestion du Carburant ETTU ANSD",
+   "activite": "Fonctionnalité de dotation de carburant",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a104",
+   "projet": "Module de gestion du Carburant ETTU ANSD",
+   "activite": "Suivi de la consommation du carburant",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a105",
+   "projet": "Module de gestion du Carburant ETTU ANSD",
+   "activite": "Suivi des soldes",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a106",
+   "projet": "Module de gestion du Carburant ETTU ANSD",
+   "activite": "Prendre en compte les Dates, les Designations, les benéficiaire, l'entrée, la sortie, le solde, les notifications",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a107",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Inventaire périodique sur Agram (suivi mensuel, annuel; tableau de bord complet)",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a108",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Visualisation de la date de sortie des bons d'entrée",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a109",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Savoir les articles les plus utilisés",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a110",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Retour de bons sur agram, sur les fournitures comme sur les ordres de mission",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a111",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Chargement groupé des agents sur les ordres de missions ( Par fichier Excel)",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a112",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Prévoir la génération des ordres de mission au niveau du chef de bureau BL2M",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a113",
+   "projet": "Agram ETTU ANSD",
+   "activite": "Les demandes d'ordre de mission internationale doivent créer automatiquement des laisser-passer",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a114",
+   "projet": "GestBat ETTU ANSD",
+   "activite": "Réactiver le fonctionnement des GestBat",
+   "responsables": [
+    "bourama-mane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a115",
+   "projet": "GestBat ETTU ANSD",
+   "activite": "Tester, améliorer le module",
+   "responsables": [
+    "bourama-mane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a116",
+   "projet": "GestBat ETTU ANSD",
+   "activite": "Ajouter des tableaux de bord de suivi",
+   "responsables": [
+    "bourama-mane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a117",
+   "projet": "GestBat ETTU ANSD",
+   "activite": "Former les agents à l'utilisation",
+   "responsables": [
+    "bourama-mane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a118",
+   "projet": "Suivi des conventions ETTU ANSD",
+   "activite": "Fonctionnalité d'insertion de nouvelles conventions",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a119",
+   "projet": "Suivi des conventions ETTU ANSD",
+   "activite": "Fonctionnalité de téléchargement des éléments de la convention",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a120",
+   "projet": "Suivi des conventions ETTU ANSD",
+   "activite": "limitation des accès à la plateforme",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a121",
+   "projet": "Suivi des conventions ETTU ANSD",
+   "activite": "Message d'alerte l'échéance est atteinte",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a122",
+   "projet": "Suivi des conventions ETTU ANSD",
+   "activite": "Fonctionnalité d'exportation du fichier des conventions",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a123",
+   "projet": "Suivi des conventions ETTU ANSD",
+   "activite": "Fonctionnalité de téléchargement de statistiques sur la mise enn oeuvre des conventions",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a124",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Fonctionnalité de demande de mobilier",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a125",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Fonctionnalité d'enregistrement des retours de mobiliers",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a126",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Fonctionnalité de saisie des entrées de mobilier",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a127",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Fonctionnalité d'importation de fichier excel",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a128",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Prévoir un tableau de bord pour la gestion du mobilier",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a129",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Production de statistiques",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a130",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Possibilité d'extraire des statistiques",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a131",
+   "projet": "Gestion du mobilier ETTU ANSD",
+   "activite": "Possibilité d'extraire ponctuellement la base des biens mobiliers",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a132",
+   "projet": "Gestion du parc ETTU ANSD",
+   "activite": "tableaux de bord de l'entretien et la réparation des véhicules du parc",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a133",
+   "projet": "Gestion du parc ETTU ANSD",
+   "activite": "Suivi des interventions faites sur les véhicules",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a134",
+   "projet": "Gestion du parc ETTU ANSD",
+   "activite": "Suivi des bon de sorties, bon de retour et laissez-passer",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a135",
+   "projet": "Gestion du parc ETTU ANSD",
+   "activite": "Suivi des vidanges",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a136",
+   "projet": "Gestion du parc ETTU ANSD",
+   "activite": "Suivi des distances parcourus",
+   "responsables": [
+    "abdoul-ndiaye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-05-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a137",
+   "projet": "Gestion de l'évaluation du personnel ETTU ANSD",
+   "activite": "(Activité non précisée)",
+   "responsables": [
+    "astou-cisse",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-04-30",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a138",
+   "projet": "Géolocalisation des véhicules du parc ETTU ANSD",
+   "activite": "??????????",
+   "responsables": [],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a139",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Inclure les salles de réunion de l'annexe",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a140",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Prévoir la possibilité le type de réunion (atelier, réunion, ))",
+   "responsables": [],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a141",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Prévoir la possibilité de renseigner le nombre de participants internes et externes attendus",
+   "responsables": [],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a142",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Pour les réunions, prévoir la possibilité d'envoi d'un message à l'assistante de la DAGRH pour information afin de mettre à disposition de l'eau",
+   "responsables": [],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a143",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Prévoir l'envoi d'un message au BLMM pour information afin d'assurer la mise en place de la salle de réunion réservée",
+   "responsables": [],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a144",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Afficher les réservation hebdomadaire sur Ettu ANSD, Ecran du rez-de-chaussée, et, si possible, les écrans de veille des téléviseurs des salles de réunion",
+   "responsables": [],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a145",
+   "projet": "Réactiver et améliorer la plateforme de réservation des salles de réunion ETTU ANSD",
+   "activite": "Prévoir la formation du personnel sur l'utilisation de la plateforme",
+   "responsables": [],
+   "appui": [],
+   "echeance": "2025-03-31",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a146",
+   "projet": "ODOO",
+   "activite": "Exploration et déploiement de l'ERP ODOO",
+   "responsables": [
+    "assietou-diagne",
+    "cheikh-souleymane-badiane",
+    "abdoul-ndiaye"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "Avec l'appui d'un(e) stagiaire de la DI",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a147",
+   "projet": "ODOO",
+   "activite": "Formation complète de l'équipe en perspective",
+   "responsables": [
+    "bourama-mane"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a148",
+   "projet": "SYGEC",
+   "activite": "Déploiement de SYGEC (Retour courrier) -Déploiement nouvelle version",
+   "responsables": [
+    "cheikh-souleymane-badiane",
+    "mamadou-ka",
+    "alioune-ba"
+   ],
+   "appui": [],
+   "echeance": "2025-03-24",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a149",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Mise à jour et déploiement application ENSAE",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a150",
+   "projet": "APPLICATION ENSAE",
+   "activite": "finalisation des tests par les stagiaires",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a151",
+   "projet": "APPLICATION ENSAE",
+   "activite": "La création de l'année scolaire 2024/2025",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a152",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Les types d'inscriptions",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a153",
+   "projet": "APPLICATION ENSAE",
+   "activite": "La saisie des étudiants",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a154",
+   "projet": "APPLICATION ENSAE",
+   "activite": "La création des classes",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a155",
+   "projet": "APPLICATION ENSAE",
+   "activite": "L'inscription des étudiants",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a156",
+   "projet": "APPLICATION ENSAE",
+   "activite": "La création des cours",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a157",
+   "projet": "APPLICATION ENSAE",
+   "activite": "L'affectation des professeurs",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a158",
+   "projet": "APPLICATION ENSAE",
+   "activite": "La création des responsables de classe",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a159",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Démarrage de l'année scolaire",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a160",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Evaluation du démarrage",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a161",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Intégration des bugs critiques",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a162",
+   "projet": "APPLICATION ENSAE",
+   "activite": "intégration des bugs moins critiques",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2024-05-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a163",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Création de comptes pour les nouvelles recrues",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "2025-03-07",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a164",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Formation pour les nouvelles recrues",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "2025-03-07",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a165",
+   "projet": "APPLICATION ENSAE",
+   "activite": "Atelier de prise en main de la plateforme avec le personnel de l'ENSAE",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a166",
+   "projet": "NINEA WEB",
+   "activite": "Refonte du NINEA",
+   "responsables": [
+    "abdoul-ndiaye",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2023-02-15",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a167",
+   "projet": "NINEA WEB",
+   "activite": "- Module E-NINEA",
+   "responsables": [
+    "abdoul-ndiaye",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2023-12-31",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a168",
+   "projet": "NINEA WEB",
+   "activite": "- Module Interconnexion",
+   "responsables": [
+    "abdoul-ndiaye",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "2025-04-30",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a169",
+   "projet": "NINEA WEB",
+   "activite": "Refonte de la Banque de Données Economique et Financières (BDEF)",
+   "responsables": [
+    "abdoul-ndiaye",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a170",
+   "projet": "NINEA WEB",
+   "activite": "- Développement de l'application intégrée de compilation des données",
+   "responsables": [
+    "abdoul-ndiaye",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a171",
+   "projet": "NINEA WEB",
+   "activite": "Développement plateforme Répertoire Nationale des Entreprises et Associations (NINEA/CUCI)",
+   "responsables": [
+    "abdoul-ndiaye",
+    "doudou-coly"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a172",
+   "projet": "STATSENEGAL",
+   "activite": "Developpement application mobile (Executive Monitor)",
+   "responsables": [
+    "abdou-sarr",
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a173",
+   "projet": "STATSENEGAL",
+   "activite": "Disponibilité dans APP Store et Play Store",
+   "responsables": [
+    "abdou-sarr",
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a174",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Suivi et assistance au secrétaire pour la prise en charge de la première demande via la plateforme",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a175",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Permettre aux secrétaires de pouvoir formuler des recommandations sur une demande, qui seront aussi transmises par email au demandeur",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a176",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Permettre de consulter l’historique des actions sur une demande",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a177",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Donner la possibilité de renseigner la spécialité de chacun des membres de l'équipe de pilotage d’une enquête ou étude",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a178",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Apurement de la plateforme en enlevant toutes les données de test",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a179",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Ajout de la possibilité de charger une fiche synoptique lors du rejet partiel",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a180",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Ajout de la possibilité de garder l’ancien PV et la lettre de réponse en cas de rejet partiel",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a181",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Mise à jour du guide d’utilisation du demandeur et publication sur le site",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a182",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Faire une formation pour les agents de la DMCI et les potentiels demandeurs de visa statistique",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "Relance à faire pour DMCI",
+   "superviseur": ""
+  },
+  {
+   "id": "a183",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Rédaction du manuel du secretaire",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a184",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Déploiement de la plateforme sur le serveur de test",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a185",
+   "projet": "VISA STATISTIQUE",
+   "activite": "Ajouter la fonctionnalité de publication des rapports et base de données",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a186",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Recueil des différentes fonctionnalités de la plateforme",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a187",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Recuiel des amélioration à apporter",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a188",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Mise à jour de la version 2023 pour l’adapter aux concours de 2024",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a189",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Disponibilité de la version production avant le 24 octobre",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a190",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Tests et prise en compte des retours",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a191",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Prise en charge des nouvelles demandes du comité",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a192",
+   "projet": "CHALLENGE OPENDATA",
+   "activite": "Faire la refonte de la plateforme en faisant usage des dernières technologies",
+   "responsables": [
+    "mouhammed-mbengue"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a193",
+   "projet": "APPLICATION ARCHIVAGE & DOCUMENTATION",
+   "activite": "Développement de la plateforme de gestion des archives",
+   "responsables": [
+    "moustapha-diop"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a194",
+   "projet": "DATA SCIENCE, IA & INNOVATION",
+   "activite": "Mise en place d'un serveur de gestion de versionning GITLAB Local",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Massogui CISSE / Bourama MANE"
+  },
+  {
+   "id": "a195",
+   "projet": "DATA SCIENCE, IA & INNOVATION",
+   "activite": "Configuration et partage du serveur de versionning GITLAB avec l'équipe des developpeurs",
+   "responsables": [
+    "assietou-diagne"
+   ],
+   "appui": [],
+   "echeance": "2025-03-03",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a196",
+   "projet": "DATA SCIENCE, IA & INNOVATION",
+   "activite": "Migration des codes sources (dépôts) de toutes les applications",
+   "responsables": [],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "Concerne tous les développeurs de la DI (responsables à désigner)",
+   "superviseur": ""
+  },
+  {
+   "id": "a197",
+   "projet": "DATA SCIENCE, IA & INNOVATION",
+   "activite": "Suivi de la mise en œuvre du projet GUISTANN",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "baye-demba-diack"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Baye Demba DIACK / Bourama MANE"
+  },
+  {
+   "id": "a198",
+   "projet": "DATA SCIENCE, IA & INNOVATION",
+   "activite": "Suivi de la mise en œuvre du projet MPD",
+   "responsables": [
+    "ndeye-anta-gueye",
+    "baye-demba-diack"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a199",
+   "projet": "SAISIE BDEF ET RCCM",
+   "activite": "Assistance technique pour la saisie du RCCM de Louga (installation de la ligne ADSL Sonatel",
+   "responsables": [
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "À renseigner",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "Moussa SOUNG"
+  },
+  {
+   "id": "a200",
+   "projet": "SAISIE BDEF ET RCCM",
+   "activite": "Assistance reguliére des salles de saisie BDEF",
+   "responsables": [
+    "sorou-niang"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Moussa SOUNG"
+  },
+  {
+   "id": "a201",
+   "projet": "ACTIVITES BARI",
+   "activite": "Transfert de competence(avec Bachir)",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a202",
+   "projet": "ACTIVITES BARI",
+   "activite": "Installation et configuration serveur (pour sygec attribué à Badiane)",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a203",
+   "projet": "ACTIVITES BARI",
+   "activite": "Installation et configuration serveur (pour Carto attribué à Dame)",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a204",
+   "projet": "ACTIVITES BARI",
+   "activite": "ajout des serveur sur le pareufeu",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a205",
+   "projet": "ACTIVITES BARI",
+   "activite": "ajout des serveur sur le WAF",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a206",
+   "projet": "ACTIVITES BARI",
+   "activite": "Monitoring des serveurs",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a207",
+   "projet": "ACTIVITES BARI",
+   "activite": "Configuration Messagerie pour augmenter sa réputaion",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a208",
+   "projet": "ACTIVITES BARI",
+   "activite": "Migration Fortigate de 1000D vers 18001F",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a209",
+   "projet": "ACTIVITES BARI",
+   "activite": "installation certificat CAD (Serveur BU)",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a210",
+   "projet": "ACTIVITES BARI",
+   "activite": "Attribution serveur clone archive.ansd.sn et configuration (Pour Moustapha Diop)",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a211",
+   "projet": "ACTIVITES BARI",
+   "activite": "Suivi Vulnerabilité Geossb",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": "",
+   "unites_associees": [
+    "RSSI"
+   ]
+  },
+  {
+   "id": "a212",
+   "projet": "ACTIVITES BARI",
+   "activite": "Bureau distant pour Mouhamed Mbengue",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a213",
+   "projet": "ACTIVITES BARI",
+   "activite": "Assistance Technique",
+   "responsables": [
+    "aminata-ngom",
+    "moussa-soung"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a214",
+   "projet": "ACTIVITES BARI",
+   "activite": "Mise à disposition interne de tablettes Samsung Galaxy Tab A8 pour EHCVM (70)",
+   "responsables": [
+    "mbaye-minty-toure",
+    "pape-babacar-diop"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a215",
+   "projet": "ACTIVITES BARI",
+   "activite": "Reception des trente (30) tablettes RGPH-5 louées à DATA DEV AFRICA",
+   "responsables": [
+    "mbaye-minty-toure"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a216",
+   "projet": "ACTIVITES BARI",
+   "activite": "Diagnostic des copieurs au siège, à l'annexe et au SRSD en panne, en vue de leur réparation.",
+   "responsables": [
+    "francois-diouf",
+    "sorou-niang"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "1. Diagnonstic réalisé par la société NTB Group SAS,\n2. Memo et facture pro forma introduites",
+   "superviseur": ""
+  },
+  {
+   "id": "a217",
+   "projet": "ACTIVITES BARI",
+   "activite": "Elaboration de la situation mensuelle du parc d’impression avec les rapports d’impression faisant ressortir les statistiques et reporting des photocopieuses et de tout équipement informatique disposant ce dispositif",
+   "responsables": [
+    "francois-diouf",
+    "pape-babacar-diop"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a218",
+   "projet": "ACTIVITES BARI",
+   "activite": "Elaboration du rapport mensuel de l'exploitation des ressources audiovisuels de surveillance de l'Agence et Annexe (caméras de surveillance, portique de sécurité, détecteur de métaux, détecteur de fumée….)",
+   "responsables": [
+    "francois-diouf",
+    "pape-babacar-diop"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a219",
+   "projet": "ACTIVITES BARI",
+   "activite": "Rapport sur la gestion du matériel informatique (Inventaire, mouvement et pièces justificatifs du matériel informatique",
+   "responsables": [
+    "lamine-diatta",
+    "sorou-niang"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a220",
+   "projet": "ACTIVITES BARI",
+   "activite": "Réinitialisation des tablettes et préparation des powerBanks pour la Guinée Bissau",
+   "responsables": [
+    "lamine-diatta",
+    "pape-babacar-diop"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a221",
+   "projet": "ACTIVITES BARI",
+   "activite": "Déploiement agents XDR pour des tests",
+   "responsables": [
+    "pape-babacar-diop"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a222",
+   "projet": "Plateforme Shared ANSD",
+   "activite": "Déploiement de la plateforme",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a223",
+   "projet": "Plateforme Shared ANSD",
+   "activite": "Configuration et gestion des groupes",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a224",
+   "projet": "Plateforme Shared ANSD",
+   "activite": "Formation en ligne sur la plateforme de partage de document \"Sharedoc\"",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-12-18",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a225",
+   "projet": "Plateforme Shared ANSD",
+   "activite": "Personnaliser le contenu du mail de notification de la plateforme Shared ANSD",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-02-03",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a226",
+   "projet": "Plateforme Shared ANSD",
+   "activite": "Mettre en place le manuel d'utilisation de la plateforme Shared ANSD",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-02-13",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a227",
+   "projet": "Plateforme Shared ANSD",
+   "activite": "Téléchargement des fichiers lourds (fichier supérieur à 512Mo)",
+   "responsables": [
+    "cheikh-souleymane-badiane"
+   ],
+   "appui": [],
+   "echeance": "2025-03-10",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a228",
+   "projet": "Enquête CARTO DE VEILLE",
+   "activite": "Développement application de formation et de suivi du formateur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a229",
+   "projet": "Enquête CARTO DE VEILLE",
+   "activite": "Développement application formation de l'agent en formation",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a230",
+   "projet": "Enquête CARTO DE VEILLE",
+   "activite": "Développement application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a231",
+   "projet": "Enquête CARTO DE VEILLE",
+   "activite": "Développement application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a232",
+   "projet": "Enquête CARTO DE VEILLE",
+   "activite": "Autres MAJ prévu pour les autres opérations : gestion des TBTilee, Shapefile, Tableau de bord, etc....",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a233",
+   "projet": "Enquête COLLECTE ENREVG",
+   "activite": "Développement application de formation et de suivi du formateur",
+   "responsables": [
+    "dame-savare",
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2025-03-10",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a234",
+   "projet": "Enquête COLLECTE ENREVG",
+   "activite": "Développement application formation de l'agent en formation",
+   "responsables": [
+    "dame-savare",
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2025-03-10",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a235",
+   "projet": "Enquête COLLECTE ENREVG",
+   "activite": "Développement application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare",
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2025-03-10",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a236",
+   "projet": "Enquête COLLECTE ENREVG",
+   "activite": "Développement application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare",
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2025-03-10",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a237",
+   "projet": "Enquête RNU",
+   "activite": "Développement application de formation du formateur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a238",
+   "projet": "Enquête RNU",
+   "activite": "Développement application formation de l'agent en formation",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a239",
+   "projet": "Enquête RNU",
+   "activite": "Développement application de collecte du formateur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a240",
+   "projet": "Enquête RNU",
+   "activite": "Développement application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a241",
+   "projet": "Enquête RNU",
+   "activite": "Développement application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a242",
+   "projet": "Enquête RNU",
+   "activite": "Développement application pour l'exportation des données",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": "Moussa SOUNG"
+  },
+  {
+   "id": "a243",
+   "projet": "Enquête RNU",
+   "activite": "Développement application de collecte de l'agent enquêteur pour la collecte",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a244",
+   "projet": "Enquête ENSIS",
+   "activite": "Développement application Headquater pour le suivi",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a245",
+   "projet": "Enquête ENSIS",
+   "activite": "MAJ application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a246",
+   "projet": "Enquête ENSIS",
+   "activite": "MAJ application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a247",
+   "projet": "Enquête ENTICS",
+   "activite": "Développement questionnaire entreprise avec survey solution",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a248",
+   "projet": "Enquête ENTICS",
+   "activite": "Traitement des données",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a249",
+   "projet": "Enquête Enquête sur les énergies renouvelables",
+   "activite": "Développement questionnaire ONG avec survey solution",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a250",
+   "projet": "Enquête Enquête sur les énergies renouvelables",
+   "activite": "Traitement des données",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a251",
+   "projet": "Enquête ENDES",
+   "activite": "Développement questionnaire avec survey solution",
+   "responsables": [
+    "dame-savare",
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "2025-03-03",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a252",
+   "projet": "Enquête ENDES",
+   "activite": "Traitement des données",
+   "responsables": [
+    "dame-savare",
+    "abdou-deme"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a253",
+   "projet": "Enquête ENVFF",
+   "activite": "Développement application Headquater pour le suivi",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a254",
+   "projet": "Enquête ENVFF",
+   "activite": "Développement application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a255",
+   "projet": "Enquête ENVFF",
+   "activite": "Développement application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a256",
+   "projet": "Enquête sur le bien être du travail",
+   "activite": "Développement application Headquater pour le suivi",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a257",
+   "projet": "Enquête sur le bien être du travail",
+   "activite": "Développement application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a258",
+   "projet": "Enquête sur le bien être du travail",
+   "activite": "Développement application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a259",
+   "projet": "Enquête sur le bien être du travail",
+   "activite": "Développement application Headquater pour le suivi",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a260",
+   "projet": "Enquête sur le bien être du travail",
+   "activite": "Développement application de collecte du chef d'équipe",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a261",
+   "projet": "Enquête sur le bien être du travail",
+   "activite": "Développement application de collecte de l'agent enquêteur",
+   "responsables": [
+    "dame-savare"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a262",
+   "projet": "Enquête Partenariat avec la Cour des Comptes pour une enquête de satisfaction des usagers des services d’accueil des urgences sanitaires",
+   "activite": "Développement des applications de collecte",
+   "responsables": [
+    "abdou-sarr"
+   ],
+   "appui": [],
+   "echeance": "2025-03-10",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a263",
+   "projet": "Autres enquêtes",
+   "activite": "EMOR Developpement Application dénombrement",
+   "responsables": [
+    "abdou-sarr",
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a264",
+   "projet": "Autres enquêtes",
+   "activite": "EMOR Mise à jour application Dama_Tranchée",
+   "responsables": [
+    "abdou-sarr",
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a265",
+   "projet": "Autres enquêtes",
+   "activite": "EMOR mise à jour application Casseurs_Broyeurs",
+   "responsables": [
+    "abdou-sarr",
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a266",
+   "projet": "Autres enquêtes",
+   "activite": "EMOR Developpement Application Alluvionnaire",
+   "responsables": [
+    "abdou-sarr",
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a267",
+   "projet": "Autres enquêtes",
+   "activite": "IDSR IV Cap Vert Finalisation des applications de collecte (MENAGE, HOMME, FEMME et BIOMARQUEUR",
+   "responsables": [
+    "abdou-sarr"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a268",
+   "projet": "Autres enquêtes",
+   "activite": "IDSR IV Cap Vert Finalisation du superviseur (CHECK ID, MENU PRINCIPAL)",
+   "responsables": [
+    "abdou-sarr"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Terminé",
+   "motif": "",
+   "avancement": 100,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a269",
+   "projet": "Autres enquêtes",
+   "activite": "IDSR IV Cap Vert Finalisation des applications de préparation de l'enquête (SELHHENT, FIELDWORKER)",
+   "responsables": [
+    "abdou-sarr"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a270",
+   "projet": "Autres enquêtes",
+   "activite": "IDSR IV Cap Vert Developpement de l'application du bureau central (FIELD CHECK, SECONDARY EDITING)",
+   "responsables": [
+    "abdou-sarr"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a271",
+   "projet": "Autres enquêtes",
+   "activite": "Suivi de la collecte des données de l'EERH",
+   "responsables": [
+    "massogui-cisse"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "En cours",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  },
+  {
+   "id": "a272",
+   "projet": "Enquête de mise à jour des indicateurs de la plateforme de l’Observatoire national du Numérique (ONN)",
+   "activite": "Développement de l’application de collecte",
+   "responsables": [
+    "abdou-sarr"
+   ],
+   "appui": [],
+   "echeance": "",
+   "statut": "Non entamé",
+   "motif": "",
+   "avancement": 0,
+   "observations": "",
+   "superviseur": ""
+  }
+ ]
+}

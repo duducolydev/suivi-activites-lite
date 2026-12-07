@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi activités DI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de travail sobre, lisible, d'administration statistique
+   IDEA: le tableau de bord d'une salle de coordination — une fiche de diligences vivante
+   PICTURE: la liste des activités elle-même, sous un bandeau de chiffres clés
+   COLOUR and TYPE: vert profond #00463c, blanc, citron pâle #e6f5c8, corail #ff6f59 pour les retards; Inter Tight + Inter
+   LAYOUT: bandeau vert (titre, identité, chiffres), onglets, filtres, tableau pleine largeur, panneau d'édition */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a17);--ink:light-dark(#14201c,#e8efe9);--mut:light-dark(#5b6b65,#9db0a8);--line:light-dark(#dfe6e2,#25332e);--soft:light-dark(#f3f7f4,#16241f);--g:#00463c;--lime:#e6f5c8;--cor:#ff6f59;--card:light-dark(#fff,#13211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+header.band{background:var(--g);color:#fff;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+h1{font-size:clamp(24px,3.4vw,36px);text-wrap:balance}
+.sub{color:var(--lime);margin-top:6px;font-size:14px}
+.me{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;font-size:14px}
+.me select{background:#fff;color:#14201c}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.kpi{padding:14px 4px 16px;cursor:pointer;border:0;background:none;color:#fff;text-align:left;font:inherit}
+.kpi b{display:block;font:700 clamp(24px,3vw,34px)/1 "Inter Tight",sans-serif}
+.kpi span{font-size:13px;color:var(--lime)}.kpi.red b{color:var(--cor)}
+.kpi:hover span{text-decoration:underline}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;background:var(--g);padding:0 max(4vw,16px)}
+nav.tabs button{background:none;border:0;color:#cfe3da;font:600 14px Inter;padding:12px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;min-height:44px}
+nav.tabs button.on{background:var(--bg);color:var(--ink)}
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr)) repeat(2,minmax(0,.8fr));gap:8px;align-items:end}
+label{font-size:12px;color:var(--mut);display:grid;gap:3px}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #2a9d7f;outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{font:600 14px Inter;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.p{background:var(--g);color:#fff;border-color:var(--g)}.btn.w{color:#c2412d;border-color:#f2c2b9}
+.btn:disabled{opacity:.45;cursor:default}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)}.chk input{width:18px;height:18px}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{font-size:12px;color:var(--mut);text-align:left;font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row:hover td{background:var(--soft)}
+td.pj{font-size:13px;color:var(--mut);max-width:200px}
+td.ac{font-weight:500;max-width:380px}
+td.ac small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:2px;white-space:pre-line}
+.who{font-size:13px}.who i{color:var(--mut)}
+.d{white-space:nowrap;font-variant-numeric:tabular-nums}.late{color:var(--cor);font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.s-Terminé{background:#d9f2e3;color:#145c3a}.s-En.cours{background:#dbe9ff;color:#1d4f9c}.s-Non.entamé{background:#eceff1;color:#4a5560}
+.s-En.attente{background:#fff1c9;color:#7a5a00}.s-Abandonné{background:#f4dcdc;color:#8a2b2b}.s-À.renseigner{background:#fde6e1;color:#a63a25}
+.prog{height:6px;background:var(--line);border-radius:4px;width:80px;margin-top:6px}.prog i{display:block;height:100%;background:#2a9d7f;border-radius:4px}
+.acts{white-space:nowrap}.acts button{font-size:13px;padding:5px 9px;min-height:32px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.msg{background:var(--lime);color:#14201c;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:14px}
+dialog{border:0;border-radius:14px;padding:0;width:min(720px,96vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,30,25,.5)}
+.dh{background:var(--g);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.db{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-height:70vh;overflow:auto}
+.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:flex;flex-direction:row;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink);font-size:13px;cursor:pointer}
+.chips input{width:15px;height:15px}
+.hist{font-size:13px;border-left:2px solid var(--line);padding-left:10px;display:grid;gap:4px;max-height:160px;overflow:auto}
+.df{padding:14px 20px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;padding:5px 0}
+.hb .tr{display:flex;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.hb .tr i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14201c;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;max-width:none}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div><h1>Suivi des activités de la Division Informatique</h1><div class="sub">DSID · ANSD — planification et diligences 2025</div></div>
+    <div class="me"><span>Je suis</span><select id="meSel" aria-label="Agent connecté"><option value="">— choisir —</option></select><button class="btn" id="linkBtn" style="min-height:32px;padding:5px 10px">Lier à mon compte</button></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="all" class="on">Toutes les activités</button><button data-t="mine">Mes activités</button><button data-t="arch">Archives</button><button data-t="dash">Tableau de bord</button><button data-t="agents">Agents</button>
+</nav>
+<main class="band">
+  <div id="status" class="msg">Connexion à la base de suivi…</div>
+  <section id="listView">
+    <div class="filters">
+      <label class="q">Recherche<input id="fQ" placeholder="Activité, projet, observation…"></label>
+      <label>Projet<select id="fP"></select></label>
+      <label>Agent<select id="fA"></select></label>
+      <label>Statut<select id="fS"></select></label>
+      <label>Superviseur<select id="fV"></select></label>
+      <label>Échéance du<input type="date" id="fD1"></label>
+      <label>au<input type="date" id="fD2"></label>
+    </div>
+    <div class="bar">
+      <label class="chk"><input type="checkbox" id="fLate"> En retard uniquement</label>
+      <label class="chk"><input type="checkbox" id="fNoDate"> Sans échéance</label>
+      <label>Trier<select id="fSort"><option value="ech">Échéance</option><option value="pj">Projet</option><option value="maj">Dernière mise à jour</option></select></label>
+      <button class="btn" id="reset">Réinitialiser</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="bar">
+      <button class="btn p" id="newBtn">+ Nouvelle activité</button>
+      <button class="btn" id="archSel" disabled>Archiver la sélection</button>
+      <button class="btn" id="archDone">Archiver les terminées affichées</button>
+      <button class="btn" id="exportBtn" hidden>Exporter (CSV Excel)</button>
+    </div>
+    <table class="stack"><thead><tr><th><input type="checkbox" id="selAll" aria-label="Tout sélectionner"></th><th>Projet</th><th>Activité</th><th>Responsables</th><th>Échéance</th><th>Statut</th><th>Supervision</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div id="more"></div>
+  </section>
+  <section id="dashView" hidden></section>
+  <section id="agentsView" hidden></section>
+</main>
+<dialog id="dlg"><form id="frm" method="dialog">
+  <div class="dh"><h3 id="dTitle">Activité</h3><button type="button" class="btn" id="dClose" style="min-height:32px">Fermer</button></div>
+  <div class="db">
+    <label class="full">Projet<input id="eP" list="pjList" required></label><datalist id="pjList"></datalist>
+    <label class="full">Activité<textarea id="eA" required></textarea></label>
+    <div class="full"><label>Responsables</label><div class="chips" id="eR"></div></div>
+    <div class="full"><label>Appui</label><div class="chips" id="eAp"></div></div>
+    <label>Échéance<input type="date" id="eE"></label>
+    <label>Statut<select id="eS"></select></label>
+    <label id="eMw">Motif (attente / abandon)<input id="eM"></label>
+    <label>Avancement : <b id="eVv">0 %</b><input type="range" id="eV" min="0" max="100" step="5"></label>
+    <label class="full">Supervision<input id="eSu" list="supList"></label><datalist id="supList"></datalist>
+    <label class="full">Observations<textarea id="eO"></textarea></label>
+    <div class="full"><label>Historique des mises à jour</label><div class="hist" id="eH"></div></div>
+  </div>
+  <div class="df"><button type="button" class="btn w" id="dDel">Supprimer</button><button type="button" class="btn" id="dArch">Archiver</button><span style="flex:1"></span><button type="button" class="btn" id="dCancel">Annuler</button><button type="submit" class="btn p">Enregistrer</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+<script>
+{
+const ST=['Non entamé','En cours','En attente','Terminé','Abandonné','À renseigner'];
+const CLOSED=['Terminé','Abandonné'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date().toISOString().slice(0,10);
+const fmt=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—';
+let db=null,user=null,uid=null,canAdmin=false,canWrite=true,downloads=null;
+let A=[],AG={},links={},me='',tab='all',sel=new Set(),editing=null,shown=150;
+try{me=localStorage.getItem('di-me')||''}catch(e){}
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)};
+const nm=id=>AG[id]?.nom||id;
+const late=a=>a.echeance&&a.echeance<today&&!CLOSED.includes(a.statut);
+const isMine=a=>me&&((a.responsables||[]).includes(me)||(a.appui||[]).includes(me));
+const canEditAct=a=>canWrite&&(canAdmin||!a||isMine(a));
+
+function opts(el,list,first){const v=el.value;el.innerHTML=(first?`<option value="">${first}</option>`:'')+list.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('');el.value=list.some(x=>x[0]===v)?v:''}
+function agentsSorted(all){return Object.entries(AG).filter(([k,a])=>all||a.actif!==false).sort((x,y)=>x[1].nom.localeCompare(y[1].nom,'fr'))}
+function fillSelects(){
+  const pj=[...new Set(A.map(a=>a.projet))].sort((a,b)=>a.localeCompare(b,'fr'));
+  opts($('fP'),pj.map(p=>[p,p]),'Tous les projets');
+  opts($('fA'),agentsSorted(true).map(([k,a])=>[k,a.nom]),'Tous les agents');
+  opts($('fS'),[['__open','Non clôturées'],...ST.map(s=>[s,s])],'Tous les statuts');
+  const sv=[...new Set(A.map(a=>a.superviseur).filter(Boolean))].sort();
+  opts($('fV'),[['__none','Non renseigné'],...sv.map(s=>[s,s])],'Tous');
+  $('pjList').innerHTML=pj.map(p=>`<option value="${esc(p)}">`).join('');
+  $('supList').innerHTML=sv.map(p=>`<option value="${esc(p)}">`).join('');
+  const m=$('meSel'),mv=me;m.innerHTML='<option value="">— choisir —</option>'+agentsSorted().map(([k,a])=>`<option value="${esc(k)}">${esc(a.nom)}</option>`).join('');m.value=AG[mv]?mv:'';
+}
+function filtered(){
+  const q=$('fQ').value.trim().toLowerCase(),p=$('fP').value,ag=$('fA').value,s=$('fS').value,v=$('fV').value,d1=$('fD1').value,d2=$('fD2').value;
+  let r=A.filter(a=>tab==='arch'?a.archive:!a.archive);
+  if(tab==='mine')r=r.filter(isMine);
+  if(q)r=r.filter(a=>(a.activite+' '+a.projet+' '+a.observations+' '+a.motif).toLowerCase().includes(q));
+  if(p)r=r.filter(a=>a.projet===p);
+  if(ag)r=r.filter(a=>(a.responsables||[]).includes(ag)||(a.appui||[]).includes(ag));
+  if(s==='__open')r=r.filter(a=>!CLOSED.includes(a.statut));else if(s)r=r.filter(a=>a.statut===s);
+  if(v==='__none')r=r.filter(a=>!a.superviseur);else if(v)r=r.filter(a=>a.superviseur===v);
+  if(d1)r=r.filter(a=>a.echeance&&a.echeance>=d1);
+  if(d2)r=r.filter(a=>a.echeance&&a.echeance<=d2);
+  if($('fLate').checked)r=r.filter(late);
+  if($('fNoDate').checked)r=r.filter(a=>!a.echeance);
+  const so=$('fSort').value;
+  r.sort(so==='pj'?(x,y)=>x.projet.localeCompare(y.projet,'fr')||x.id.localeCompare(y.id):so==='maj'?(x,y)=>(y.maj||'').localeCompare(x.maj||''):(x,y)=>(x.echeance||'9999').localeCompare(y.echeance||'9999')||x.id.localeCompare(y.id));
+  return r;
+}
+function kpis(){
+  const act=A.filter(a=>!a.archive);
+  const k=[['Activités en cours de suivi',act.length,()=>setF({})],['En cours',act.filter(a=>a.statut==='En cours').length,()=>setF({s:'En cours'})],['En retard',act.filter(late).length,()=>setF({late:1}),'red'],['Terminées à archiver',act.filter(a=>a.statut==='Terminé').length,()=>setF({s:'Terminé'})],['Archivées',A.filter(a=>a.archive).length,()=>go('arch')]];
+  $('kpis').innerHTML=k.map((x,i)=>`<button class="kpi ${x[3]||''}" data-k="${i}"><b>${x[1]}</b><span>${x[0]}</span></button>`).join('');
+  $('kpis').querySelectorAll('button').forEach(b=>b.onclick=()=>k[b.dataset.k][2]());
+}
+function setF(o){if(tab!=='all'&&tab!=='mine')go('all');resetF();if(o.s)$('fS').value=o.s;if(o.late)$('fLate').checked=true;render()}
+function resetF(){['fQ','fP','fA','fS','fV','fD1','fD2'].forEach(i=>$(i).value='');$('fLate').checked=$('fNoDate').checked=false}
+function render(){
+  kpis();
+  $('linkBtn').hidden=!uid||!me||links[uid]===me;
+  if(tab==='dash')return renderDash();
+  if(tab==='agents')return renderAgents();
+  const r=filtered();
+  $('count').textContent=r.length+' activité'+(r.length>1?'s':'');
+  $('archDone').hidden=tab==='arch';$('archSel').textContent=tab==='arch'?'Restaurer la sélection':'Archiver la sélection';
+  $('newBtn').hidden=tab==='arch'||!canWrite;
+  if(tab==='mine'&&!me){$('rows').innerHTML=`<tr><td colspan="8" class="empty">Choisissez votre nom dans « Je suis » en haut de la page pour voir vos activités.</td></tr>`;$('more').innerHTML='';return}
+  const vis=r.slice(0,shown);
+  $('rows').innerHTML=vis.length?vis.map(a=>{
+    const resp=(a.responsables||[]).map(nm).join(', '),ap=(a.appui||[]).map(nm).join(', ');
+    const sub=[a.motif,a.observations].filter(Boolean).join(' — ');
+    return `<tr class="row"><td><input type="checkbox" data-s="${esc(a.id)}" ${sel.has(a.id)?'checked':''} aria-label="Sélectionner"></td>
+    <td class="pj">${esc(a.projet)}</td>
+    <td class="ac">${esc(a.activite)}${sub?`<small>${esc(sub)}</small>`:''}</td>
+    <td class="who">${esc(resp)||'<i>—</i>'}${ap?`<br><i>Appui : ${esc(ap)}</i>`:''}</td>
+    <td class="d ${late(a)?'late':''}">${fmt(a.echeance)}${late(a)?'<br>en retard':''}</td>
+    <td><span class="pill s-${esc(a.statut).replace(/ /g,'.')}">${esc(a.statut)}</span><div class="prog" title="${+a.avancement||0} %"><i style="width:${Math.max(0,Math.min(100,+a.avancement||0))}%"></i></div></td>
+    <td class="who">${esc(a.superviseur)}</td>
+    <td class="acts"><button class="btn" data-e="${esc(a.id)}">${canEditAct(a)?'Mettre à jour':'Voir'}</button></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">Aucune activité ne correspond à ces filtres.</td></tr>`;
+  $('more').innerHTML=r.length>shown?`<div class="bar"><button class="btn" id="moreBtn">Afficher ${Math.min(150,r.length-shown)} de plus</button></div>`:'';
+  if($('moreBtn'))$('moreBtn').onclick=()=>{shown+=150;render()};
+  $('archSel').disabled=!sel.size||!canWrite;
+  $('selAll').checked=vis.length&&vis.every(a=>sel.has(a.id));
+}
+function renderDash(){
+  const act=A.filter(a=>!a.archive);
+  const C={'Terminé':'#2a9d7f','En cours':'#4a7fd4','En attente':'#e0b000','Non entamé':'#aab4bb','À renseigner':'#ff6f59','Abandonné':'#8a2b2b'};
+  const leg=`<div class="legend">${Object.entries(C).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>`;
+  const bars=(groups)=>{const mx=Math.max(1,...groups.map(g=>g[1].length));return groups.map(([lab,list])=>`<div class="hb"><span title="${esc(lab)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(lab)}</span><div class="tr" style="width:${list.length/mx*100}%">${Object.keys(C).map(s=>{const n=list.filter(a=>a.statut===s).length;return n?`<i title="${s} : ${n}" style="width:${n/list.length*100}%;background:${C[s]}"></i>`:''}).join('')}</div><span class="num">${list.length}</span></div>`).join('')};
+  const byAg=agentsSorted(true).map(([k,a])=>[a.nom,act.filter(x=>(x.responsables||[]).includes(k))]).filter(g=>g[1].length).sort((x,y)=>y[1].length-x[1].length);
+  const pjs=[...new Set(act.map(a=>a.projet))].map(p=>[p,act.filter(a=>a.projet===p)]).sort((x,y)=>y[1].length-x[1].length);
+  const lateL=act.filter(late).sort((x,y)=>x.echeance.localeCompare(y.echeance));
+  $('dashView').innerHTML=`<div class="grid2"><div><h2 style="font-size:22px">Charge par agent (responsable)</h2>${leg}${bars(byAg)}</div>
+  <div><h2 style="font-size:22px">Activités par projet</h2>${leg}${bars(pjs.slice(0,20))}${pjs.length>20?`<p class="note">20 projets les plus chargés sur ${pjs.length}.</p>`:''}</div></div>
+  <h2 style="font-size:22px;margin-top:28px">Activités en retard (${lateL.length})</h2>
+  <table class="stack"><thead><tr><th>Échéance</th><th>Projet</th><th>Activité</th><th>Responsables</th><th>Statut</th></tr></thead><tbody>${lateL.map(a=>`<tr><td class="d late">${fmt(a.echeance)}</td><td class="pj">${esc(a.projet)}</td><td class="ac">${esc(a.activite)}</td><td class="who">${esc((a.responsables||[]).map(nm).join(', '))}</td><td><span class="pill s-${esc(a.statut).replace(/ /g,'.')}">${esc(a.statut)}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Aucun retard.</td></tr>'}</tbody></table>`;
+}
+function renderAgents(){
+  const act=A.filter(a=>!a.archive);
+  $('agentsView').innerHTML=`${canAdmin?`<form id="agF" class="bar" style="margin:0 0 14px"><label style="flex:2">Nom complet<input id="agN" required placeholder="Prénom NOM"></label><label style="flex:2">Fonction / unité<input id="agFn" placeholder="Développeur, BTDE…"></label><button class="btn p" style="align-self:end">Ajouter l'agent</button></form>`:`<p class="note">Seul le chef de division (éditeur de la page) peut ajouter ou désactiver des agents.</p>`}
+  <table class="stack"><thead><tr><th>Agent</th><th>Fonction</th><th class="num">Actives</th><th class="num">En retard</th><th class="num">Terminées</th><th>Compte lié</th><th></th></tr></thead><tbody>
+  ${agentsSorted(true).map(([k,a])=>{const l=act.filter(x=>(x.responsables||[]).includes(k)||(x.appui||[]).includes(k));const ln=Object.values(links).includes(k);
+   return `<tr style="${a.actif===false?'opacity:.5':''}"><td><b>${esc(a.nom)}</b>${a.actif===false?' <i class="note">(désactivé)</i>':''}</td><td>${esc(a.fonction)||'—'}</td><td class="num">${l.filter(x=>!CLOSED.includes(x.statut)).length}</td><td class="num ${l.some(late)?'late':''}">${l.filter(late).length}</td><td class="num">${l.filter(x=>x.statut==='Terminé').length}</td><td>${ln?'Oui':'—'}</td>
+   <td class="acts"><button class="btn" data-va="${esc(k)}">Voir ses activités</button>${canAdmin?` <button class="btn" data-ta="${esc(k)}">${a.actif===false?'Réactiver':'Désactiver'}</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
+  if($('agF'))$('agF').onsubmit=async e=>{e.preventDefault();const n=$('agN').value.trim();if(!n)return;const id=n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Math.random().toString(36).slice(2,6);
+    try{await db.doc('agents/'+id).set({nom:n,fonction:$('agFn').value.trim(),actif:true});toast('Agent ajouté')}catch(err){toast('Ajout refusé : droits insuffisants')}};
+}
+function go(t){tab=t;sel.clear();shown=150;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('listView').hidden=['dash','agents'].includes(t);$('dashView').hidden=t!=='dash';$('agentsView').hidden=t!=='agents';render()}
+
+/* ---- édition ---- */
+function chips(el,list,cur){el.innerHTML=agentsSorted().concat(cur.filter(k=>AG[k]&&AG[k].actif===false).map(k=>[k,AG[k]])).map(([k,a])=>`<label><input type="checkbox" value="${esc(k)}" ${cur.includes(k)?'checked':''}>${esc(a.nom)}</label>`).join('')}
+const picked=el=>[...el.querySelectorAll('input:checked')].map(i=>i.value);
+function openEdit(id){
+  const a=id?A.find(x=>x.id===id):{projet:$('fP').value||'',activite:'',responsables:me?[me]:[],appui:[],echeance:'',statut:'Non entamé',motif:'',avancement:0,observations:'',superviseur:'',historique:[]};
+  editing=id||null;const ro=!canEditAct(id?a:null);
+  $('dTitle').textContent=id?(ro?'Détail de l’activité':'Mettre à jour l’activité'):'Nouvelle activité';
+  $('eP').value=a.projet;$('eA').value=a.activite;chips($('eR'),0,a.responsables||[]);chips($('eAp'),0,a.appui||[]);
+  $('eE').value=a.echeance||'';opts($('eS'),ST.map(s=>[s,s]));$('eS').value=a.statut;$('eM').value=a.motif||'';$('eV').value=+a.avancement||0;$('eVv').textContent=$('eV').value+' %';
+  $('eSu').value=a.superviseur||'';$('eO').value=a.observations||'';
+  $('eH').innerHTML=(a.historique||[]).slice().reverse().map(h=>`<div><b>${esc(fmt((h.d||'').slice(0,10)))}</b> · ${esc(h.par)} — ${esc(h.txt)}</div>`).join('')||'<span class="note">Aucune mise à jour depuis l’import de la fiche du 28/02/2025.</span>';
+  $('dDel').hidden=!id||!canAdmin;$('dArch').hidden=!id||ro;$('dArch').textContent=a.archive?'Restaurer':'Archiver';
+  $('frm').querySelectorAll('input,textarea,select').forEach(i=>i.disabled=ro);$('frm').querySelector('[type=submit]').hidden=ro;
+  toggleMotif();$('dlg').showModal();
+}
+function toggleMotif(){$('eMw').style.visibility=['En attente','Abandonné'].includes($('eS').value)?'visible':'hidden'}
+$('eS').onchange=()=>{toggleMotif();if($('eS').value==='Terminé')$('eV').value=100,$('eVv').textContent='100 %'};
+$('eV').oninput=()=>$('eVv').textContent=$('eV').value+' %';
+const author=()=>me?nm(me):(canAdmin?'Chef de division':'Utilisateur');
+$('frm').onsubmit=async e=>{
+  e.preventDefault();
+  const d={projet:$('eP').value.trim(),activite:$('eA').value.trim(),responsables:picked($('eR')),appui:picked($('eAp')),echeance:$('eE').value,statut:$('eS').value,motif:['En attente','Abandonné'].includes($('eS').value)?$('eM').value.trim():'',avancement:+$('eV').value,observations:$('eO').value.trim(),superviseur:$('eSu').value.trim()};
+  if(!d.projet||!d.activite)return toast('Projet et activité sont obligatoires');
+  const old=editing?A.find(x=>x.id===editing):null,ch=[];
+  const L={projet:'Projet',activite:'Activité',echeance:'Échéance',statut:'Statut',motif:'Motif',avancement:'Avancement',observations:'Observations',superviseur:'Supervision'};
+  if(old){for(const k in L)if(String(old[k]??'')!==String(d[k]??''))ch.push(k==='statut'||k==='avancement'||k==='echeance'?`${L[k]} : ${k==='echeance'?fmt(old[k]):old[k]||'—'} → ${k==='echeance'?fmt(d[k]):d[k]}${k==='avancement'?' %':''}`:`${L[k]} modifié`);
+    if(String(old.responsables)!==String(d.responsables)||String(old.appui||[])!==String(d.appui))ch.push('Responsables modifiés');
+    if(!ch.length){$('dlg').close();return}}
+  const now=new Date().toISOString();
+  const hist=[...(old?.historique||[]),{d:now,par:author(),txt:old?ch.join(' ; '):'Création'}].slice(-40);
+  const id=editing||'a'+Date.now().toString(36);
+  try{if(old)await db.doc('activites/'+id).update({...d,maj:now.slice(0,10),historique:hist});
+      else await db.doc('activites/'+id).set({...d,archive:false,cree:now.slice(0,10),maj:now.slice(0,10),historique:hist});
+      $('dlg').close();toast('Enregistré')}catch(err){toast(err?.code==='invalid_argument'?'Enregistrement refusé : droits insuffisants':'Échec de l’enregistrement, réessayez')}
+};
+async function setArchive(ids,val){
+  let n=0;for(const id of ids){const a=A.find(x=>x.id===id);if(!a||!!a.archive===val)continue;
+    try{await db.doc('activites/'+id).update({archive:val,archiveLe:val?today:'',maj:today,historique:[...(a.historique||[]),{d:new Date().toISOString(),par:author(),txt:val?'Archivée':'Restaurée'}].slice(-40)});n++}catch(e){toast('Action refusée');break}}
+  sel.clear();toast(`${n} activité${n>1?'s':''} ${val?'archivée':'restaurée'}${n>1?'s':''}`);render();
+}
+$('dArch').onclick=async()=>{const a=A.find(x=>x.id===editing);$('dlg').close();await setArchive([editing],!a.archive)};
+let delArm=0;$('dDel').onclick=async()=>{if(Date.now()-delArm>4000){delArm=Date.now();$('dDel').textContent='Confirmer la suppression';setTimeout(()=>$('dDel').textContent='Supprimer',4000);return}
+  try{await db.doc('activites/'+editing).delete();$('dlg').close();toast('Activité supprimée')}catch(e){toast('Suppression refusée')}};
+$('dClose').onclick=$('dCancel').onclick=()=>$('dlg').close();
+
+/* ---- événements ---- */
+['fQ','fP','fA','fS','fV','fD1','fD2','fLate','fNoDate','fSort'].forEach(i=>$(i).addEventListener(i==='fQ'?'input':'change',()=>{shown=150;render()}));
+$('reset').onclick=()=>{resetF();render()};
+$('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t)go(t)};
+$('rows').onclick=e=>{const b=e.target.closest('[data-e]');if(b)openEdit(b.dataset.e)};
+$('rows').onchange=e=>{const s=e.target.dataset.s;if(s){e.target.checked?sel.add(s):sel.delete(s);$('archSel').disabled=!sel.size}};
+$('selAll').onchange=e=>{filtered().slice(0,shown).forEach(a=>e.target.checked?sel.add(a.id):sel.delete(a.id));render()};
+$('archSel').onclick=()=>setArchive([...sel],tab!=='arch');
+let archArm=0;$('archDone').onclick=()=>{const ids=filtered().filter(a=>a.statut==='Terminé').map(a=>a.id);if(!ids.length)return toast('Aucune activité terminée dans la vue');
+  if(Date.now()-archArm>4000){archArm=Date.now();$('archDone').textContent=`Confirmer : archiver ${ids.length} terminée(s)`;setTimeout(()=>$('archDone').textContent='Archiver les terminées affichées',4000);return}
+  $('archDone').textContent='Archiver les terminées affichées';setArchive(ids,true)};
+$('newBtn').onclick=()=>openEdit(null);
+$('meSel').onchange=e=>{me=e.target.value;try{localStorage.setItem('di-me',me)}catch(_){}render()};
+$('linkBtn').onclick=async()=>{if(!uid||!me)return;try{await db.doc('liens/'+uid).set({agent:me});toast('Compte lié : vous serez reconnu automatiquement')}catch(e){toast('Liaison refusée')}};
+$('agentsView').onclick=async e=>{const v=e.target.closest('[data-va]'),t=e.target.closest('[data-ta]');
+  if(v){go('all');$('fA').value=v.dataset.va;render()}
+  if(t){const a=AG[t.dataset.ta];try{await db.doc('agents/'+t.dataset.ta).update({actif:a.actif===false})}catch(err){toast('Action refusée')}}};
+$('exportBtn').onclick=async()=>{const r=filtered(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const lines=[['Projet','Activité','Responsables','Appui','Échéance','Statut','Motif','Avancement %','Observations','Supervision','Archivée','Dernière MAJ'].map(q).join(';'),...r.map(a=>[a.projet,a.activite,(a.responsables||[]).map(nm).join(', '),(a.appui||[]).map(nm).join(', '),fmt(a.echeance).replace('—',''),a.statut,a.motif,a.avancement,a.observations,a.superviseur,a.archive?'Oui':'Non',fmt(a.maj)].map(q).join(';'))];
+  try{await downloads.save({filename:`suivi-activites-DI-${today}.csv`,data:new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})})}catch(e){toast('Export annulé')}};
+
+/* ---- connexion ---- */
+(async()=>{
+  const t=setTimeout(()=>{$('status').textContent='La base de suivi ne répond pas encore — les données peuvent être incomplètes.'},10000);
+  db=await claude.use('db');user=await claude.use('user');downloads=await claude.use('downloads');
+  if(downloads)$('exportBtn').hidden=false;
+  if(!db){clearTimeout(t);$('status').textContent='Connectez-vous à Claude pour accéder à la base de suivi.';return}
+  if(user){uid=await user.id();canAdmin=!!(await user.canEdit());const w=await user.can('data.write');canWrite=w!==false}
+  let got={a:0,g:0};const done=()=>{if(got.a&&got.g){clearTimeout(t);$('status').hidden=!(!canWrite);$('status').textContent='Lecture seule : demandez au chef de division un accès Contributeur pour mettre à jour vos activités.';fillSelects();render()}};
+  db.collection('activites').onSnapshot(s=>{A=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache)got.a=1;sel.forEach(i=>{if(!A.some(a=>a.id===i))sel.delete(i)});if(got.a&&got.g){fillSelects();render()}else done()},e=>{clearTimeout(t);$('status').textContent='Impossible de charger les activités.'});
+  db.collection('agents').onSnapshot(s=>{AG={};s.docs.forEach(d=>AG[d.id]=d.data());got.g=1;done();if(got.a){fillSelects();render()}},()=>{});
+  db.collection('liens').onSnapshot(s=>{links={};s.docs.forEach(d=>links[d.id]=d.data().agent);if(uid&&links[uid]&&!me){me=links[uid];try{localStorage.setItem('di-me',me)}catch(_){}fillSelects()}render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

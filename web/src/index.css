@@ -1,0 +1,235 @@
+/* Polices embarquées plutôt que chargées depuis Google Fonts : l'application
+   doit rester identique sur un poste ANSD sans accès à Internet. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/fraunces/600.css';
+
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Jetons de la charte « Clair premium » (docs/Variante A - Clair premium.html)
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-titre: 'Fraunces', Georgia, serif;
+
+  --color-fond: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-encre: #172337;
+  --color-encre-2: #4c5b72;
+  --color-encre-3: #8793a7;
+  --color-ligne: #e2e7ef;
+  --color-ligne-2: #edf0f5;
+
+  --color-marque: #2457a6;
+  --color-marque-2: #3478c8;
+  --color-marque-doux: #e8f0fc;
+  --color-sombre: #12213b;
+  --color-accent: #a9ccff;
+
+  /* Statuts : teinte du texte et fond de la pastille. */
+  --color-fait: #1a8a5a;
+  --color-fait-bg: #e6f5ed;
+  --color-cours: #2f6fdb;
+  --color-cours-bg: #eaf1fd;
+  --color-retard: #c8382e;
+  --color-retard-bg: #fdecea;
+  --color-attente: #9a6b00;
+  --color-attente-bg: #fdf4dc;
+  --color-archive: #6b7280;
+  --color-archive-bg: #f1f2f4;
+
+  --radius-carte: 14px;
+  --shadow-carte:
+    0 1px 2px rgba(23, 35, 55, 0.04), 0 4px 16px rgba(23, 35, 55, 0.05);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fond);
+  color: var(--color-encre);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------------
+   Éléments repris du template qui ne se prêtent pas à des classes utilitaires
+   --------------------------------------------------------------------------- */
+
+.titre-serif {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+/* Pastille de statut : point coloré + libellé, dans la teinte du statut. */
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pastille::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.p-fait {
+  color: var(--color-fait);
+  background: var(--color-fait-bg);
+}
+.p-cours {
+  color: var(--color-cours);
+  background: var(--color-cours-bg);
+}
+.p-retard {
+  color: var(--color-retard);
+  background: var(--color-retard-bg);
+}
+.p-attente {
+  color: var(--color-attente);
+  background: var(--color-attente-bg);
+}
+.p-archive {
+  color: var(--color-archive);
+  background: var(--color-archive-bg);
+}
+
+/* Pastille d'initiales d'un agent. */
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff;
+  flex: none;
+  line-height: 1;
+}
+
+.avatars {
+  display: flex;
+}
+.avatars .avatar + .avatar {
+  margin-left: -8px;
+}
+
+/* Invite discrète sur une cellule vide mais modifiable. */
+.invite {
+  line-height: 1.4;
+  color: var(--color-encre-3);
+  font-size: 12.5px;
+  border: 1px dashed #cbd4e1;
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: transparent;
+}
+.invite:hover {
+  color: var(--color-marque);
+  border-color: var(--color-marque);
+}
+
+/* Interrupteur des bascules « Mes activités » et « Sans échéance ». */
+.bascule input {
+  display: none;
+}
+.bascule .piste {
+  width: 32px;
+  height: 18px;
+  border-radius: 20px;
+  background: #d3dbe7;
+  position: relative;
+  transition: 0.2s;
+  flex: none;
+}
+.bascule .piste::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.bascule input:checked + .piste {
+  background: var(--color-marque);
+}
+.bascule input:checked + .piste::after {
+  left: 16px;
+}
+
+/* ---------------------------------------------------------------------------
+   Grille
+   --------------------------------------------------------------------------- */
+
+.grille-plein-ecran {
+  height: 100%;
+  width: 100%;
+}
+
+.ag-cell {
+  display: flex;
+  align-items: center;
+}
+
+/* Liseré rouge en bord de ligne pour une activité en retard : plus sobre
+   qu'un fond coloré sur toute la largeur, et lisible même en défilement. */
+.ag-pinned-left-cols-container .ag-row.ligne-en-retard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-retard);
+  z-index: 2;
+}
+
+.ag-row.ligne-archivee {
+  background: #fafbfc;
+  color: var(--color-encre-3);
+}
+
+/* Actions de ligne : révélées au survol, pour ne pas charger la grille. */
+.actions-ligne {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: 0.15s;
+}
+.ag-row-hover .actions-ligne,
+.actions-ligne:focus-within {
+  opacity: 1;
+}
+
+/* Les lignes pleine largeur (synthèse de projet, checklist) portent leur
+   propre mise en forme. */
+.ag-full-width-row .ag-cell-wrapper {
+  padding: 0;
+}

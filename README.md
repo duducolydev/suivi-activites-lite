@@ -161,42 +161,20 @@ Trois points bloquants, tous issus de l'import :
 
 ## Déploiement en production
 
-L'API et le front sont servis par le même hôte, pour rester en même origine :
-le cookie de session fonctionne alors sans CORS.
-
-```apache
-<VirtualHost *:80>
-    ServerName suivi-di.ansd.sn
-    DocumentRoot /var/www/suivi-di/web/dist
-
-    # Le front : une application monopage, tout retombe sur index.html
-    <Directory /var/www/suivi-di/web/dist>
-        AllowOverride None
-        Require all granted
-        FallbackResource /index.html
-    </Directory>
-
-    # L'API, servie par Symfony
-    Alias /api /var/www/suivi-di/api/public/index.php
-    <Directory /var/www/suivi-di/api/public>
-        AllowOverride None
-        Require all granted
-        FallbackResource /index.php
-    </Directory>
-</VirtualHost>
-```
-
-Côté Symfony, en production :
+Le serveur récupère le code **par git**, il n'y a plus de copie de fichiers :
 
 ```bash
-cd api
-composer install --no-dev --optimize-autoloader
-php bin/console cache:clear --env=prod
-php bin/console cache:warmup --env=prod
+cd /opt/suivi-activites
+./deploiement/deployer.sh
 ```
 
-Les dossiers `api/var/cache` et `api/var/log` doivent être accessibles en
-écriture au compte du serveur web.
+Première installation, vhost nginx, base MySQL et dépannage :
+[deploiement/DEPLOIEMENT.md](deploiement/DEPLOIEMENT.md).
+
+Le script refuse de déployer si `api/.env.local` est absent, s'il contient
+encore un mot de passe d'exemple — ils sont publics, `api/.env` étant
+versionné — ou si le dépôt porte des modifications locales : ce qui tourne
+doit correspondre exactement à un commit.
 
 ---
 

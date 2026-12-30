@@ -138,11 +138,13 @@ if [ "$AVEC_GIT" -eq 1 ]; then
   cd "$RACINE"
 
   if [ -n "$(git status --porcelain)" ]; then
+    git status --short >&2
     echouer "$(cat <<'MSG'
 le dépôt contient des modifications locales.
     Un déploiement doit partir d'un état propre, pour que ce qui tourne
-    corresponde exactement à un commit. Inspectez « git status », puis
-    « git checkout -- . » si ces modifications sont à jeter.
+    corresponde exactement à un commit. Les fichiers en cause sont listés
+    ci-dessus : « M » modifié, « ?? » ajouté. Regardez-les avant de les
+    écarter : « git diff », puis « git restore <fichier> » ou « rm ».
 MSG
 )"
   fi
@@ -235,4 +237,4 @@ fi
 
 printf '\n%sDéploiement terminé.%s\n' "$GRAS" "$FIN"
 printf '  Commit   : %s\n' "$(cd "$RACINE" && git log -1 --format='%h %s')"
-printf '  Vérifiez : curl -s -o /dev/null -w "%%{http_code}\\n" http://10.7.200.41:8080/api/me   (401 attendu)\n\n'
+printf '  Vérifiez : curl -s -o /dev/null -w "%%{http_code}\\n" http://10.7.200.41:8090/api/me   (401 attendu)\n\n'

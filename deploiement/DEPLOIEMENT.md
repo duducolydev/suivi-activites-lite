@@ -29,10 +29,10 @@ php -v && node -v && composer --version && mysql --version
 ```
 
 Le **port 80 est tenu par Docker** (`docker-proxy`), pour une autre application
-du serveur. Celle-ci écoute donc sur le **port 8080**. Vérifiez qu'il est libre :
+du serveur. Celle-ci écoute donc sur le **port 8090** (le 8080 est pris lui aussi). Vérifiez qu'il est libre :
 
 ```bash
-sudo ss -ltnp | grep ':8080 '      # ne doit rien afficher
+sudo ss -ltnp | grep ':8090 '      # ne doit rien afficher
 ```
 
 S'il est pris, choisissez-en un autre et reportez-le dans les deux lignes
@@ -159,8 +159,8 @@ socket PHP-FPM (`php8.5-fpm.sock`).
 Vérifiez :
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41:8080/            # 200
-curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41:8080/api/me      # 401
+curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41:8090/            # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41:8090/api/me      # 401
 ```
 
 Un **401** sur `/api/me` est le bon résultat : l'API répond et refuse un
@@ -172,7 +172,7 @@ le pare-feu bloque sans doute le port :
 
 ```bash
 sudo ufw status                  # « inactive » : rien à faire ici
-sudo ufw allow 8080/tcp
+sudo ufw allow 8090/tcp
 ```
 
 ---
@@ -229,7 +229,7 @@ Le code n'a pas besoin d'être sauvegardé : il est dans git. La base, si.
 |---|---|
 | `api/.env.local est absent` | Reprenez l'étape 4. |
 | `contient encore une valeur d'exemple` | Un mot de passe d'exemple, public, est resté dans `.env.local`. Changez-le. |
-| `le dépôt contient des modifications locales` | `git status` sur le serveur, puis `git checkout -- .` si elles sont à jeter. |
+| `le dépôt contient des modifications locales` | Le script liste les fichiers en cause. Regardez-les, puis `git restore <fichier>` (modifié) ou `rm` (ajouté) s'ils sont à jeter. |
 | 502 Bad Gateway | PHP-FPM ne tourne pas, ou le chemin du socket dans le vhost ne correspond pas à la version installée. `systemctl status php8.5-fpm`. |
 | 500 sur `/api/...` | `sudo tail -n 50 /var/log/nginx/suivi-activites.error.log` : les erreurs de l'application y sont écrites. Causes courantes : base injoignable, `api/var` non inscriptible par `www-data`. |
 | Page blanche, console 404 sur `/assets/...` | `web/dist` n'a pas été reconstruit, ou le `root` du vhost ne pointe pas dessus. |

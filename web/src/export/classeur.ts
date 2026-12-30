@@ -306,7 +306,7 @@ function ecrireActivite(
   celluleStatut.font = { bold: true, size: 10, color: { argb: TEXTE_STATUT[statut] } }
   celluleStatut.alignment = { vertical: 'top', horizontal: 'center' }
 
-  if (activite.enRetard) {
+  if (statutAffiche(activite) === 'En retard') {
     // Toute la ligne en rouge clair, comme dans la grille (§6).
     for (let colonne = 1; colonne <= COLONNES.length; colonne += 1) {
       if (colonne === 8) continue
@@ -534,7 +534,7 @@ export function statistiquesParAgent(activites: Activite[]): StatAgent[] {
       total: bloc.length,
       enCours: bloc.filter((a) => statutAffiche(a) === 'En cours').length,
       terminees: bloc.filter((a) => a.statut === 'Terminé').length,
-      enRetard: bloc.filter((a) => a.enRetard).length,
+      enRetard: bloc.filter((a) => statutAffiche(a) === 'En retard').length,
       avancementMoyen: Math.round(
         bloc.reduce((somme, a) => somme + a.avancement, 0) / bloc.length,
       ),

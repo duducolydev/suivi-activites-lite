@@ -273,7 +273,7 @@ export function construireColonnes({
       colId: 'actions',
       headerName: '',
       pinned: 'right',
-      width: 84,
+      width: 104,
       editable: false,
       sortable: false,
       filter: false,

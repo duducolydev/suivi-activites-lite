@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { ApiError, api } from '../api/client'
+import { confirmer } from '../composants/alertes'
 
 /**
  * Archivage, restauration et création, réservés au gestionnaire (§7 et §4.3).
@@ -54,6 +55,22 @@ export function useActionsGestionnaire(
     [executer],
   )
 
+  const supprimer = useCallback(
+    async (id: number, intitule: string) => {
+      const confirme = await confirmer({
+        titre: 'Supprimer cette activité ?',
+        texte: `« ${intitule} » sera retirée de la grille. Cette action est irréversible depuis l’application.`,
+        confirmer: 'Supprimer',
+        destructif: true,
+      })
+
+      if (confirme) {
+        await executer(() => api.supprimerActivite(id))
+      }
+    },
+    [executer],
+  )
+
   const rechargerApresCreation = useCallback(() => {
     recharger()
     signalerOk()
@@ -62,7 +79,7 @@ export function useActionsGestionnaire(
   // Objet stable : il alimente le `context` d'AG Grid, qu'on ne veut pas voir
   // changer à chaque rendu.
   return useMemo(
-    () => ({ archiver, restaurer, rechargerApresCreation, archives }),
-    [archiver, restaurer, rechargerApresCreation, archives],
+    () => ({ archiver, restaurer, supprimer, rechargerApresCreation, archives }),
+    [archiver, restaurer, supprimer, rechargerApresCreation, archives],
   )
 }

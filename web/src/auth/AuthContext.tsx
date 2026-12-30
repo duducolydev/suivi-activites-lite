@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { ApiError, api } from '../api/client'
+import { alerterErreur, confirmer } from '../composants/alertes'
 import type { Utilisateur } from '../api/types'
 
 interface ContexteAuth {
@@ -54,8 +55,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const deconnexion = useCallback(async () => {
-    await api.deconnexion()
-    setUtilisateur(null)
+    const confirme = await confirmer({
+      titre: 'Se déconnecter ?',
+      texte: 'Votre session sera fermée.',
+      confirmer: 'Se déconnecter',
+    })
+
+    if (!confirme) return
+
+    try {
+      await api.deconnexion()
+      setUtilisateur(null)
+    } catch (cause) {
+      await alerterErreur(
+        'Déconnexion impossible',
+        cause instanceof ApiError ? cause.message : undefined,
+      )
+    }
   }, [])
 
   const changerMotDePasse = useCallback(

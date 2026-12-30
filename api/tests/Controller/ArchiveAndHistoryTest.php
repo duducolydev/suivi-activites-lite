@@ -74,6 +74,24 @@ final class ArchiveAndHistoryTest extends ScenarioWebTestCase
         self::assertCount(0, $this->grille(archivees: true));
     }
 
+    public function testActiviteArchiveeRestaureeEtCompleteePasseTerminee(): void
+    {
+        $this->client->loginUser($this->gestionnaire);
+        $this->activiteArchivee->setEcheance(new \DateTimeImmutable('2000-01-01'));
+        $this->em->flush();
+
+        $this->poster('/api/activities/restore', [
+            'ids' => [$this->activiteArchivee->getId()],
+        ]);
+        self::assertResponseIsSuccessful();
+
+        $this->patcher($this->activiteArchivee, ['avancement' => 100]);
+
+        self::assertResponseIsSuccessful();
+        self::assertSame('Terminé', $this->reponseJson()['activite']['statut']);
+        self::assertFalse($this->reponseJson()['activite']['enRetard']);
+    }
+
     public function testArchiverUneActiviteDejaArchiveeNeFaitRien(): void
     {
         $this->client->loginUser($this->gestionnaire);

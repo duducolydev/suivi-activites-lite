@@ -119,6 +119,12 @@ describe('filtrer', () => {
     ).toEqual([enRetard])
   })
 
+  it('ne retient pas une activité terminée avec un indicateur de retard périmé', () => {
+    const terminee = activite({ statut: 'Terminé', enRetard: true })
+
+    expect(filtrer([terminee], filtres({ enRetard: true }))).toEqual([])
+  })
+
   it('retient un agent responsable OU en appui', () => {
     const responsable = activite({
       responsables: [{ id: 14, nomComplet: 'Doudou COLY' }],
@@ -208,7 +214,12 @@ describe('filtrer', () => {
 
 describe('construireLignes', () => {
   const lignes = [
-    activite({ projet: 'SENGEC', avancement: 100, statut: 'Terminé' }),
+    activite({
+      projet: 'SENGEC',
+      avancement: 100,
+      statut: 'Terminé',
+      enRetard: true,
+    }),
     activite({ projet: 'SENGEC', avancement: 0, enRetard: true }),
     activite({ projet: 'ANA', avancement: 50 }),
   ]

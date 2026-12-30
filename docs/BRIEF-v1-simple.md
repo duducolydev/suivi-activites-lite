@@ -74,7 +74,7 @@ Rester minimal : pas de Redux, pas de websocket. Un rafraîchissement automatiqu
 | **Date fin** | Gestionnaire | sélecteur de date (fin de la fenêtre planifiée) |
 | **Échéance** | Agent concerné / Gestionnaire | sélecteur de date. **Vide sur la plupart des lignes à l'import** : on la laisse vide, chacun peut la renseigner sur ses activités |
 | **Statut** | Agent concerné / Gestionnaire | liste : `Non démarré`, `En cours`, `Terminé`, `À renseigner` |
-| **Avancement %** | Agent concerné / Gestionnaire | nombre de 0 à 100 avec barre visuelle. **Calculé automatiquement** s'il y a des tâches (voir §5) |
+| **Avancement %** | Agent concerné / Gestionnaire | nombre de 0 à 100 avec barre visuelle. Une saisie manuelle à 100 % passe le statut à `Terminé`. **Calculé automatiquement** s'il y a des tâches (voir §5) |
 | **Motif** | Agent concerné / Gestionnaire | texte libre : justification d'un retard ou d'un blocage. **Jamais obligatoire** — décision du §15 |
 | **Observations** | Agent concerné / Gestionnaire | texte multiligne |
 | **Supervision** | Gestionnaire | texte |
@@ -119,7 +119,7 @@ Les filtres sont conservés dans l'URL : une vue filtrée se partage par lien.
 - **Règle d'avancement** :
   - si l'activité a **au moins une tâche**, l'avancement = % de tâches faites, et la cellule Avancement devient non modifiable (infobulle « calculé à partir des tâches ») ;
   - sans tâche, l'avancement reste saisi à la main.
-- Quand toutes les tâches sont cochées, afficher une **suggestion** discrète « Passer l'activité en Terminé ? ». Ne jamais changer le statut automatiquement.
+- Quand toutes les tâches sont cochées, afficher une **suggestion** discrète « Passer l'activité en Terminé ? ». La checklist ne change pas le statut automatiquement.
 - L'avancement calculé est **écrit en base** (`activities.avancement`), pas seulement recalculé à la lecture : l'export et le journal restent cohérents. Un changement de tâche met donc aussi à jour `updated_at` et `updated_by` de l'activité.
 - L'**assigné** est validé côté serveur : confier une tâche à quelqu'un qui n'est ni responsable ni en appui de l'activité est refusé (`422`).
 

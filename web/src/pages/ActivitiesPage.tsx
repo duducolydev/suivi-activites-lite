@@ -10,7 +10,7 @@ import type {
 } from 'ag-grid-community'
 import { api } from '../api/client'
 import type { LigneGrille, StatutAffiche, VueGrille } from '../api/types'
-import { estGroupe, identifiantLigne } from '../api/types'
+import { estGroupe, identifiantLigne, statutAffiche } from '../api/types'
 import { useAuth } from '../auth/AuthContext'
 import { confirmer } from '../composants/alertes'
 import { CartesKpi } from '../composants/CartesKpi'
@@ -27,6 +27,7 @@ import {
   optionsCommunes,
 } from '../grille/agGrid'
 import { TiroirActivite } from '../grille/TiroirActivite'
+import { DialogueProjets } from '../grille/DialogueProjets'
 import { useActionsGestionnaire } from '../grille/useActionsGestionnaire'
 import { useEnregistrement } from '../grille/useEnregistrement'
 import { useTaches } from '../taches/useTaches'
@@ -58,6 +59,7 @@ export function ActivitiesPage({
   const [triActif, setTriActif] = useState(false)
   const [dialogueExport, setDialogueExport] = useState(false)
   const [dialogueNouvelle, setDialogueNouvelle] = useState(false)
+  const [dialogueProjets, setDialogueProjets] = useState(false)
   // On ne retient que l'identifiant : l'activité affichée est relue à chaque
   // rendu dans la liste à jour. Garder une copie figeait le tiroir, et il
   // fallait le rouvrir pour voir une tâche ajoutée ou cochée.
@@ -155,6 +157,7 @@ export function ActivitiesPage({
       ouvrirDetail: (id: number) => setDetailId(id),
       archiver: (id: number) => actions.archiver([id]),
       restaurer: (id: number) => actions.restaurer([id]),
+      supprimer: actions.supprimer,
     }),
     [vue, basculerGroupe, estGestionnaire, actions],
   )
@@ -276,7 +279,7 @@ export function ActivitiesPage({
     if (ligne?.typeLigne !== 'activite') return undefined
     if (ligne.archivee) return 'ligne-archivee'
 
-    return ligne.enRetard ? 'ligne-en-retard' : undefined
+    return statutAffiche(ligne) === 'En retard' ? 'ligne-en-retard' : undefined
   }, [])
 
   useEffect(() => {
@@ -330,6 +333,12 @@ export function ActivitiesPage({
             )}
 
           <Bouton onClick={() => setDialogueExport(true)}>Exporter</Bouton>
+
+          {estGestionnaire && (
+            <Bouton onClick={() => setDialogueProjets(true)}>
+              Gérer les projets
+            </Bouton>
+          )}
 
           {estGestionnaire && !filtres.archives && (
             <Bouton principal onClick={() => setDialogueNouvelle(true)}>
@@ -456,6 +465,14 @@ export function ActivitiesPage({
         projets={requeteProjets.data ?? []}
         agents={requeteAgents.data ?? []}
       />
+
+      {dialogueProjets && (
+        <DialogueProjets
+          ouvert
+          onFermer={() => setDialogueProjets(false)}
+          projets={requeteProjets.data ?? []}
+        />
+      )}
 
       <TiroirActivite
         activite={detail}

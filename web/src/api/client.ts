@@ -170,8 +170,34 @@ export const api = {
     return requete<{ activite: Activite }>(`/tasks/${id}`, { method: 'DELETE' })
   },
 
+  async supprimerActivite(id: number): Promise<void> {
+    await requete<void>(`/activities/${id}`, { method: 'DELETE' })
+  },
+
   async projets(): Promise<Projet[]> {
     return (await requete<{ projets: Projet[] }>('/projects')).projets
+  },
+
+  async creerProjet(nom: string): Promise<Projet> {
+    return (
+      await requete<{ projet: Projet }>('/projects', {
+        method: 'POST',
+        body: JSON.stringify({ nom }),
+      })
+    ).projet
+  },
+
+  async modifierProjet(id: number, nom: string): Promise<Projet> {
+    return (
+      await requete<{ projet: Projet }>(`/projects/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ nom }),
+      })
+    ).projet
+  },
+
+  async supprimerProjet(id: number): Promise<void> {
+    await requete<void>(`/projects/${id}`, { method: 'DELETE' })
   },
 
   /** `tous` inclut les comptes désactivés : réservé à la page Agents (§9). */

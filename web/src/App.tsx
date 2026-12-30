@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { statutAffiche } from './api/types'
 import { api } from './api/client'
 import { useAuth } from './auth/AuthContext'
 import { Coquille, type Ecran } from './composants/Coquille'
@@ -60,7 +61,7 @@ function Application() {
 
     return {
       actives: requeteActivites.data?.compteurs.actives ?? 0,
-      enRetard: activites.filter((a) => a.enRetard).length,
+      enRetard: activites.filter((a) => statutAffiche(a) === 'En retard').length,
       archivees: requeteActivites.data?.compteurs.archivees ?? 0,
       agents: requeteAgents.data?.length ?? 0,
     }

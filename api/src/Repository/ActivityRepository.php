@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Activity;
+use App\Entity\Project;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -56,5 +57,28 @@ class ActivityRepository extends ServiceEntityRepository
             ->andWhere('a.archivedAt IS NOT NULL')
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    public function compterParProjet(Project $projet): int
+    {
+        $filtres = $this->getEntityManager()->getFilters();
+        $filtreSuppressionActive = $filtres->isEnabled('soft_delete');
+
+        if ($filtreSuppressionActive) {
+            $filtres->disable('soft_delete');
+        }
+
+        try {
+            return (int) $this->createQueryBuilder('a')
+                ->select('COUNT(a.id)')
+                ->andWhere('a.project = :projet')
+                ->setParameter('projet', $projet)
+                ->getQuery()
+                ->getSingleScalarResult();
+        } finally {
+            if ($filtreSuppressionActive) {
+                $filtres->enable('soft_delete');
+            }
+        }
     }
 }

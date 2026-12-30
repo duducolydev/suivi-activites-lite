@@ -104,7 +104,8 @@ export function BarreAvancement({ data, value }: CustomCellRendererProps) {
   const ligne = data as LigneGrille | undefined
   const pourcentage = Math.max(0, Math.min(100, Number(value ?? 0)))
   const calcule = ligne?.typeLigne === 'activite' && ligne.avancementCalcule
-  const enRetard = ligne?.typeLigne === 'activite' && ligne.enRetard
+  const enRetard =
+    ligne?.typeLigne === 'activite' && statutAffiche(ligne) === 'En retard'
 
   const couleur = enRetard
     ? 'var(--color-retard)'
@@ -366,6 +367,7 @@ export function CelluleActions({ data, api }: CustomCellRendererProps) {
         ouvrirDetail?: (id: number) => void
         archiver?: (id: number) => void
         restaurer?: (id: number) => void
+        supprimer?: (id: number, intitule: string) => void
         estGestionnaire?: boolean
       }
     | undefined
@@ -398,6 +400,14 @@ export function CelluleActions({ data, api }: CustomCellRendererProps) {
             <path d="M10 14h4" />
           </BoutonAction>
         ))}
+      {contexte?.estGestionnaire && (
+        <BoutonAction
+          titre="Supprimer cette activité"
+          onClick={() => contexte.supprimer?.(ligne.id, ligne.intitule)}
+        >
+          <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+        </BoutonAction>
+      )}
     </span>
   )
 }

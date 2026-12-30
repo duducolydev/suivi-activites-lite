@@ -60,7 +60,7 @@ function correspondALaPeriode(activite: Activite, filtres: Filtres): boolean {
 export function filtrer(activites: Activite[], filtres: Filtres): Activite[] {
   return activites.filter((activite) => {
     if (filtres.mesActivites && !activite.mienne) return false
-    if (filtres.enRetard && !activite.enRetard) return false
+    if (filtres.enRetard && statutAffiche(activite) !== 'En retard') return false
     if (
       filtres.statuts.length &&
       !filtres.statuts.includes(statutAffiche(activite))
@@ -175,7 +175,7 @@ function synthetiser(
     id: `groupe:${cle}`,
     cle,
     nbActivites: bloc.length,
-    nbEnRetard: bloc.filter((a) => a.enRetard).length,
+    nbEnRetard: bloc.filter((a) => statutAffiche(a) === 'En retard').length,
     nbTerminees: bloc.filter((a) => statutAffiche(a) === 'Terminé').length,
     avancementMoyen: bloc.length ? Math.round(total / bloc.length) : 0,
     replie,

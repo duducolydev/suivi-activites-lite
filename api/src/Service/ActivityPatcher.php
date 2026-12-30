@@ -69,6 +69,14 @@ final class ActivityPatcher
             $this->refuser($activite, $violations);
         }
 
+        if (
+            \array_key_exists('avancement', $charge)
+            && \is_numeric($charge['avancement'])
+            && 100 === (int) $charge['avancement']
+        ) {
+            $activite->setStatut(StatutActivite::Termine);
+        }
+
         // Contraintes portées par l'entité : avancement dans 0-100, date de
         // fin postérieure à la date de début (§13, critère 3).
         $violationsEntite = $this->validator->validate($activite);

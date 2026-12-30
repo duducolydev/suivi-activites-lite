@@ -139,7 +139,7 @@ export function selectionner(
 ): Activite[] {
   return activites.filter((activite) => {
     if (options.mesActivites && !activite.mienne) return false
-    if (options.enRetard && !activite.enRetard) return false
+    if (options.enRetard && statutAffiche(activite) !== 'En retard') return false
     if (
       options.statuts.length &&
       !options.statuts.includes(statutAffiche(activite))

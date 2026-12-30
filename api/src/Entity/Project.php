@@ -26,6 +26,7 @@ class Project
 
     #[ORM\Column(length: 255, unique: true)]
     #[Assert\NotBlank(message: 'Le nom du projet est obligatoire.')]
+    #[Assert\Length(max: 255, maxMessage: 'Le nom du projet ne peut pas dépasser {{ limit }} caractères.')]
     private string $nom = '';
 
     /** @var Collection<int, Activity> */

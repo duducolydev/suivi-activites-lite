@@ -235,4 +235,4 @@ fi
 
 printf '\n%sDéploiement terminé.%s\n' "$GRAS" "$FIN"
 printf '  Commit   : %s\n' "$(cd "$RACINE" && git log -1 --format='%h %s')"
-printf '  Vérifiez : curl -s -o /dev/null -w "%%{http_code}\\n" http://10.7.200.41/api/me   (401 attendu)\n\n'
+printf '  Vérifiez : curl -s -o /dev/null -w "%%{http_code}\\n" http://10.7.200.41:8080/api/me   (401 attendu)\n\n'

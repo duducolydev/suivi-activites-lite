@@ -1,7 +1,7 @@
 # Déploiement sur le serveur Linux
 
 Cible : **10.7.200.41**, à côté de `/opt/sisep` et `/opt/forum-ansd`.
-Pile : **nginx + PHP-FPM + MySQL 8**, code récupéré par **git**.
+Pile : **nginx + PHP-FPM + MySQL 8.4**, code récupéré par **git**.
 
 Écrit pour la personne qui administre le serveur. Les commandes sont à lancer
 en SSH sur la machine, pas sur le poste de développement.
@@ -10,49 +10,36 @@ en SSH sur la machine, pas sur le poste de développement.
 
 ## 1. Prérequis à installer une fois
 
-**PHP 8.4 est le minimum** : Doctrine l'exige. Ubuntu 24.04 ne fournit que la
-8.3, il faut donc le dépôt d'Ondřej Surý :
+Le serveur est sous **Ubuntu 26.04**, dont les dépôts fournissent tout ce qu'il
+faut : PHP 8.5, Node.js 22, MySQL 8.4, Composer et nginx.
 
 ```bash
 sudo apt update
-sudo apt install -y software-properties-common curl
-sudo add-apt-repository -y ppa:ondrej/php      # Ubuntu
-# Debian : suivez https://packages.sury.org/php/README.txt
+sudo apt install -y git nginx unzip curl mysql-server \
+  php8.5-fpm php8.5-cli php8.5-mysql php8.5-xml php8.5-mbstring \
+  php8.5-zip php8.5-intl php8.5-gd php8.5-curl \
+  composer nodejs npm
 ```
 
-> **Si d'autres applications utilisent le PHP du système**, notez sa version
-> avant (`php -v`). L'installation peut faire passer la commande `php` à 8.4.
-> Pour revenir en arrière : `sudo update-alternatives --set php /usr/bin/php8.3`.
-> Le script de déploiement appelle `php8.4` explicitement et n'en souffre pas.
+Vérifiez les versions. Les minimums sont **PHP 8.4** (exigé par Doctrine) et
+**Node.js 22.12** (exigé par Vite et Vitest) :
 
 ```bash
-sudo apt install -y git nginx unzip mysql-server \
-  php8.4-fpm php8.4-cli php8.4-mysql php8.4-xml php8.4-mbstring \
-  php8.4-zip php8.4-intl php8.4-gd php8.4-curl
+php -v && node -v && composer --version && mysql --version
 ```
 
-**Composer**, depuis le site officiel : la version d'Ubuntu 24.04 fonctionne,
-mais noie la sortie sous des avertissements avec PHP 8.4.
+Le **port 80 est tenu par Docker** (`docker-proxy`), pour une autre application
+du serveur. Celle-ci écoute donc sur le **port 8080**. Vérifiez qu'il est libre :
 
 ```bash
-curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
-sudo php8.4 /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+sudo ss -ltnp | grep ':8080 '      # ne doit rien afficher
 ```
 
-**Node.js 22.12 ou plus** :
+S'il est pris, choisissez-en un autre et reportez-le dans les deux lignes
+`listen` du vhost, à l'étape 6.
 
-```bash
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs
-```
-
-Vérifiez les versions, et que le port 80 est libre ou déjà tenu par nginx. Si
-`docker-proxy` ou Apache l'occupe, changez `listen` dans le vhost (étape 6) :
-
-```bash
-php8.4 -v && node -v && composer --version
-sudo ss -ltnp | grep ':80 '
-```
+nginx est installé avec un site par défaut réglé sur le port 80 : il ne peut
+pas démarrer tant qu'on ne l'a pas désactivé. L'étape 6 s'en charge.
 
 ---
 
@@ -161,22 +148,32 @@ dernières étapes.
 ```bash
 sudo cp deploiement/nginx.conf /etc/nginx/sites-available/suivi-activites
 sudo ln -s /etc/nginx/sites-available/suivi-activites /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
+sudo rm -f /etc/nginx/sites-enabled/default      # il réclame le port 80
+sudo nginx -t && sudo systemctl restart nginx
 ```
 
-Adaptez dans le fichier : `server_name`, les deux `root`, et la version du
-socket PHP-FPM (`php8.4-fpm.sock`).
+Adaptez au besoin la copie dans `/etc/nginx/sites-available/`, pas celle du
+dépôt : `listen`, `server_name`, les deux `root`, et la version du
+socket PHP-FPM (`php8.5-fpm.sock`).
 
 Vérifiez :
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41/            # 200
-curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41/api/me      # 401
+curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41:8080/            # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://10.7.200.41:8080/api/me      # 401
 ```
 
 Un **401** sur `/api/me` est le bon résultat : l'API répond et refuse un
 visiteur non connecté. Utilisez bien l'adresse déclarée dans `server_name` :
 `localhost` peut tomber sur un autre site du serveur.
+
+Si la page s'ouvre depuis le serveur mais pas depuis un poste de la division,
+le pare-feu bloque sans doute le port :
+
+```bash
+sudo ufw status                  # « inactive » : rien à faire ici
+sudo ufw allow 8080/tcp
+```
 
 ---
 
@@ -233,7 +230,7 @@ Le code n'a pas besoin d'être sauvegardé : il est dans git. La base, si.
 | `api/.env.local est absent` | Reprenez l'étape 4. |
 | `contient encore une valeur d'exemple` | Un mot de passe d'exemple, public, est resté dans `.env.local`. Changez-le. |
 | `le dépôt contient des modifications locales` | `git status` sur le serveur, puis `git checkout -- .` si elles sont à jeter. |
-| 502 Bad Gateway | PHP-FPM ne tourne pas, ou le chemin du socket dans le vhost ne correspond pas à la version installée. `systemctl status php8.4-fpm`. |
+| 502 Bad Gateway | PHP-FPM ne tourne pas, ou le chemin du socket dans le vhost ne correspond pas à la version installée. `systemctl status php8.5-fpm`. |
 | 500 sur `/api/...` | `sudo tail -n 50 /var/log/nginx/suivi-activites.error.log` : les erreurs de l'application y sont écrites. Causes courantes : base injoignable, `api/var` non inscriptible par `www-data`. |
 | Page blanche, console 404 sur `/assets/...` | `web/dist` n'a pas été reconstruit, ou le `root` du vhost ne pointe pas dessus. |
-| Mot de passe oublié, plus personne n'entre | `bin/console app:mot-de-passe <email> <nouveau>` depuis `api/`, avec `sudo -u www-data php8.4`. |
+| Mot de passe oublié, plus personne n'entre | `bin/console app:mot-de-passe <email> <nouveau>` depuis `api/`, avec `sudo -u www-data php`. |

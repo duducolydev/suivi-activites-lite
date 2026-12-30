@@ -103,11 +103,11 @@ trouver_binaire() {
 PHP="$(trouver_binaire php \
   "/c/xampp/php/php.exe" \
   "/c/Program Files/PHP/php.exe" \
-  "/usr/bin/php")" || echouer "PHP introuvable. Installez PHP 8.2+ ou corrigez le PATH."
+  "/usr/bin/php")" || echouer "PHP introuvable. Installez PHP 8.4+ ou corrigez le PATH."
 
 NPM="$(trouver_binaire npm \
   "/c/Program Files/nodejs/npm.cmd" \
-  "/usr/bin/npm")" || echouer "npm introuvable. Installez Node.js 20+."
+  "/usr/bin/npm")" || echouer "npm introuvable. Installez Node.js 22.12+."
 
 # ----------------------------------------------------------------------------
 # Arrêt des serveurs
@@ -261,8 +261,8 @@ etape "Vérification de l'environnement"
 VERSION_PHP="$("$PHP" -r 'echo PHP_VERSION;' 2>/dev/null)"
 ok "PHP $VERSION_PHP — $PHP"
 
-if ! "$PHP" -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);'; then
-  echouer "PHP 8.2 minimum est requis (Symfony 7.4). Version trouvée : $VERSION_PHP"
+if ! "$PHP" -r 'exit(PHP_VERSION_ID >= 80400 ? 0 : 1);'; then
+  echouer "PHP 8.4 minimum est requis (Doctrine). Version trouvée : $VERSION_PHP"
 fi
 
 ok "npm $("$NPM" -v 2>/dev/null) — $NPM"

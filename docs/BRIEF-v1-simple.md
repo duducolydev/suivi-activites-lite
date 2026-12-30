@@ -37,7 +37,7 @@ Langue : **français** (dates `jj/mm/aaaa`, fuseau `Africa/Dakar`).
 
 Rester minimal : pas de Redux, pas de websocket. Un rafraîchissement automatique toutes les 60 s, plus au retour sur l'onglet, suffit.
 
-**Pas d'API Platform.** Une douzaine d'endpoints écrits à la main donnent un contrôle exact sur les droits champ par champ du `PATCH`, ce qui est précisément le point délicat de cette appli. PHP 8.2 minimum (contrainte de Symfony 7.4).
+**Pas d'API Platform.** Une douzaine d'endpoints écrits à la main donnent un contrôle exact sur les droits champ par champ du `PATCH`, ce qui est précisément le point délicat de cette appli. PHP 8.4 minimum (contrainte de Doctrine).
 
 ---
 

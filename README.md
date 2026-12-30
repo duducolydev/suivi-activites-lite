@@ -78,10 +78,10 @@ lancer.sh   Démarrage en une commande
 
 ### Prérequis
 
-- **PHP 8.2 minimum** (développé sur 8.4), extensions `pdo_mysql`,
+- **PHP 8.4 minimum** (exigé par Doctrine), extensions `pdo_mysql`,
   `pdo_sqlite`, `intl`, `mbstring`, `zip`, `gd`, `openssl`
 - Composer
-- Node.js 20 ou plus
+- Node.js 22.12 ou plus
 - MySQL 8 en production
 
 ### Back
@@ -97,7 +97,7 @@ Renseignez dans `.env.local` — **jamais dans `.env`, qui est versionné** :
 ```dotenv
 APP_ENV=prod
 APP_SECRET=<chaîne aléatoire de 32 caractères>
-DATABASE_URL="mysql://utilisateur:motdepasse@127.0.0.1:3306/suivi_activites_di?serverVersion=8.0&charset=utf8mb4"
+DATABASE_URL="mysql://utilisateur:motdepasse@127.0.0.1:3306/suivi_activites_di?serverVersion=8.0.0&charset=utf8mb4"
 ADMIN_EMAIL=chef.division@ansd.sn
 ADMIN_PASSWORD=<mot de passe initial, à changer à la première connexion>
 IMPORT_MOT_DE_PASSE_PROVISOIRE=<provisoire commun aux comptes importés>
@@ -181,8 +181,8 @@ doit correspondre exactement à un commit.
 ## Tests
 
 ```bash
-cd api && php bin/phpunit      # 117 tests : import, droits, tâches, archivage, comptes, authentification
-cd web && npm test             # 60 tests : filtrage, regroupement, export Excel, panneaux
+cd api && php bin/phpunit      # 126 tests : import, droits, tâches, archivage, comptes, authentification
+cd web && npm test             # 58 tests : filtrage, regroupement, export Excel, panneaux
 cd web && npm run build        # vérification des types + build
 ```
 

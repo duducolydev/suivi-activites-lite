@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9038a466c4d35d9724a4340da37f723c",
+    "content-hash": "ee70c7f018ac1749b21b2d17284de33f",
     "packages": [
         {
             "name": "composer/pcre",
@@ -8242,7 +8242,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.2",
+        "php": ">=8.4",
         "ext-ctype": "*",
         "ext-iconv": "*"
     },

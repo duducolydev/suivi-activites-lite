@@ -4,12 +4,19 @@ declare(strict_types=1);
 
 namespace DoctrineMigrations;
 
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
 
 /**
  * Schéma initial : users, projects, activities, activity_user, tasks,
  * activity_logs (§10 du brief, révision du 01/12/2026).
+ *
+ * Écrit avec l'API de schéma et non en SQL : le développement tourne sur
+ * SQLite et la production sur MySQL. « make:migration » produit du SQL propre
+ * au moteur du poste (AUTOINCREMENT, CLOB…), que MySQL refuse. Les migrations
+ * suivantes doivent rester portables elles aussi.
  */
 final class Version20261201095702 extends AbstractMigration
 {
@@ -18,41 +25,124 @@ final class Version20261201095702 extends AbstractMigration
         return 'Schéma initial du suivi des activités DI';
     }
 
+    /** MySQL valide implicitement chaque DDL : une transaction n'y protège rien. */
+    public function isTransactional(): bool
+    {
+        return !$this->platform instanceof AbstractMySQLPlatform;
+    }
+
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE activities (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, intitule CLOB NOT NULL, date_debut DATE DEFAULT NULL, date_fin DATE DEFAULT NULL, echeance DATE DEFAULT NULL, statut VARCHAR(30) NOT NULL, avancement SMALLINT DEFAULT 0 NOT NULL, motif VARCHAR(255) DEFAULT NULL, observations CLOB DEFAULT NULL, superviseur VARCHAR(255) DEFAULT NULL, source_import VARCHAR(20) DEFAULT NULL, responsable_brut VARCHAR(255) DEFAULT NULL, archived_at DATETIME DEFAULT NULL, deleted_at DATETIME DEFAULT NULL, org_unit_id INTEGER DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, project_id INTEGER NOT NULL, archived_by_id INTEGER DEFAULT NULL, updated_by_id INTEGER DEFAULT NULL, CONSTRAINT FK_B5F1AFE5166D1F9C FOREIGN KEY (project_id) REFERENCES projects (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT FK_B5F1AFE577BE2925 FOREIGN KEY (archived_by_id) REFERENCES users (id) ON DELETE SET NULL NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT FK_B5F1AFE5896DBBDE FOREIGN KEY (updated_by_id) REFERENCES users (id) ON DELETE SET NULL NOT DEFERRABLE INITIALLY IMMEDIATE)');
-        $this->addSql('CREATE INDEX idx_activities_statut ON activities (statut)');
-        $this->addSql('CREATE INDEX idx_activities_archived_at ON activities (archived_at)');
-        $this->addSql('CREATE INDEX IDX_B5F1AFE5166D1F9C ON activities (project_id)');
-        $this->addSql('CREATE INDEX IDX_B5F1AFE577BE2925 ON activities (archived_by_id)');
-        $this->addSql('CREATE INDEX IDX_B5F1AFE5896DBBDE ON activities (updated_by_id)');
-        $this->addSql('CREATE TABLE activity_logs (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, champ VARCHAR(60) NOT NULL, ancienne_valeur CLOB DEFAULT NULL, nouvelle_valeur CLOB DEFAULT NULL, created_at DATETIME NOT NULL, activity_id INTEGER NOT NULL, user_id INTEGER DEFAULT NULL, CONSTRAINT FK_F34B1DCE81C06096 FOREIGN KEY (activity_id) REFERENCES activities (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT FK_F34B1DCEA76ED395 FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL NOT DEFERRABLE INITIALLY IMMEDIATE)');
-        $this->addSql('CREATE INDEX idx_activity_logs_activity ON activity_logs (activity_id, created_at)');
-        $this->addSql('CREATE INDEX IDX_F34B1DCE81C06096 ON activity_logs (activity_id)');
-        $this->addSql('CREATE INDEX IDX_F34B1DCEA76ED395 ON activity_logs (user_id)');
-        $this->addSql('CREATE TABLE activity_user (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, role VARCHAR(20) NOT NULL, activity_id INTEGER NOT NULL, user_id INTEGER NOT NULL, CONSTRAINT FK_8E570DDB81C06096 FOREIGN KEY (activity_id) REFERENCES activities (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT FK_8E570DDBA76ED395 FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE)');
-        $this->addSql('CREATE UNIQUE INDEX uniq_activity_user_role ON activity_user (activity_id, user_id, role)');
-        $this->addSql('CREATE INDEX IDX_8E570DDB81C06096 ON activity_user (activity_id)');
-        $this->addSql('CREATE INDEX IDX_8E570DDBA76ED395 ON activity_user (user_id)');
-        $this->addSql('CREATE TABLE projects (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nom VARCHAR(255) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL)');
-        $this->addSql('CREATE UNIQUE INDEX UNIQ_5C93B3A46C6E55B5 ON projects (nom)');
-        $this->addSql('CREATE TABLE tasks (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, intitule VARCHAR(500) NOT NULL, fait BOOLEAN DEFAULT 0 NOT NULL, echeance DATE DEFAULT NULL, ordre INTEGER DEFAULT 0 NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, activity_id INTEGER NOT NULL, assignee_id INTEGER DEFAULT NULL, created_by_id INTEGER DEFAULT NULL, CONSTRAINT FK_5058659781C06096 FOREIGN KEY (activity_id) REFERENCES activities (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT FK_5058659759EC7D60 FOREIGN KEY (assignee_id) REFERENCES users (id) ON DELETE SET NULL NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT FK_50586597B03A8386 FOREIGN KEY (created_by_id) REFERENCES users (id) ON DELETE SET NULL NOT DEFERRABLE INITIALLY IMMEDIATE)');
-        $this->addSql('CREATE INDEX IDX_5058659781C06096 ON tasks (activity_id)');
-        $this->addSql('CREATE INDEX IDX_5058659759EC7D60 ON tasks (assignee_id)');
-        $this->addSql('CREATE INDEX IDX_50586597B03A8386 ON tasks (created_by_id)');
-        $this->addSql('CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nom VARCHAR(120) NOT NULL, prenom VARCHAR(120) NOT NULL, email VARCHAR(180) NOT NULL, matricule VARCHAR(20) DEFAULT NULL, password VARCHAR(255) NOT NULL, fonction VARCHAR(180) DEFAULT NULL, role VARCHAR(20) NOT NULL, actif BOOLEAN DEFAULT 1 NOT NULL, must_change_password BOOLEAN DEFAULT 1 NOT NULL, a_verifier BOOLEAN DEFAULT 0 NOT NULL, org_unit_id INTEGER DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL)');
-        $this->addSql('CREATE UNIQUE INDEX UNIQ_1483A5E9E7927C74 ON users (email)');
-        $this->addSql('CREATE UNIQUE INDEX UNIQ_1483A5E912B2DC9C ON users (matricule)');
+        $users = $schema->createTable('users');
+        $users->addColumn('id', Types::INTEGER, ['autoincrement' => true]);
+        $users->addColumn('nom', Types::STRING, ['length' => 120]);
+        $users->addColumn('prenom', Types::STRING, ['length' => 120]);
+        $users->addColumn('email', Types::STRING, ['length' => 180]);
+        $users->addColumn('matricule', Types::STRING, ['length' => 20, 'notnull' => false]);
+        $users->addColumn('password', Types::STRING, ['length' => 255]);
+        $users->addColumn('fonction', Types::STRING, ['length' => 180, 'notnull' => false]);
+        $users->addColumn('role', Types::STRING, ['length' => 20]);
+        $users->addColumn('actif', Types::BOOLEAN, ['default' => true]);
+        $users->addColumn('must_change_password', Types::BOOLEAN, ['default' => true]);
+        $users->addColumn('a_verifier', Types::BOOLEAN, ['default' => false]);
+        $users->addColumn('org_unit_id', Types::INTEGER, ['notnull' => false]);
+        $users->addColumn('created_at', Types::DATETIME_IMMUTABLE);
+        $users->addColumn('updated_at', Types::DATETIME_IMMUTABLE);
+        $users->setPrimaryKey(['id']);
+        $users->addUniqueIndex(['email'], 'UNIQ_1483A5E9E7927C74');
+        $users->addUniqueIndex(['matricule'], 'UNIQ_1483A5E912B2DC9C');
+
+        $projects = $schema->createTable('projects');
+        $projects->addColumn('id', Types::INTEGER, ['autoincrement' => true]);
+        $projects->addColumn('nom', Types::STRING, ['length' => 255]);
+        $projects->addColumn('created_at', Types::DATETIME_IMMUTABLE);
+        $projects->addColumn('updated_at', Types::DATETIME_IMMUTABLE);
+        $projects->setPrimaryKey(['id']);
+        $projects->addUniqueIndex(['nom'], 'UNIQ_5C93B3A46C6E55B5');
+
+        $activities = $schema->createTable('activities');
+        $activities->addColumn('id', Types::INTEGER, ['autoincrement' => true]);
+        $activities->addColumn('intitule', Types::TEXT);
+        $activities->addColumn('date_debut', Types::DATE_IMMUTABLE, ['notnull' => false]);
+        $activities->addColumn('date_fin', Types::DATE_IMMUTABLE, ['notnull' => false]);
+        $activities->addColumn('echeance', Types::DATE_IMMUTABLE, ['notnull' => false]);
+        $activities->addColumn('statut', Types::STRING, ['length' => 30]);
+        $activities->addColumn('avancement', Types::SMALLINT, ['default' => 0]);
+        $activities->addColumn('motif', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $activities->addColumn('observations', Types::TEXT, ['notnull' => false]);
+        $activities->addColumn('superviseur', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $activities->addColumn('source_import', Types::STRING, ['length' => 20, 'notnull' => false]);
+        $activities->addColumn('responsable_brut', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $activities->addColumn('archived_at', Types::DATETIME_IMMUTABLE, ['notnull' => false]);
+        $activities->addColumn('deleted_at', Types::DATETIME_IMMUTABLE, ['notnull' => false]);
+        $activities->addColumn('org_unit_id', Types::INTEGER, ['notnull' => false]);
+        $activities->addColumn('created_at', Types::DATETIME_IMMUTABLE);
+        $activities->addColumn('updated_at', Types::DATETIME_IMMUTABLE);
+        $activities->addColumn('project_id', Types::INTEGER);
+        $activities->addColumn('archived_by_id', Types::INTEGER, ['notnull' => false]);
+        $activities->addColumn('updated_by_id', Types::INTEGER, ['notnull' => false]);
+        $activities->setPrimaryKey(['id']);
+        $activities->addIndex(['statut'], 'idx_activities_statut');
+        $activities->addIndex(['archived_at'], 'idx_activities_archived_at');
+        $activities->addIndex(['project_id'], 'IDX_B5F1AFE5166D1F9C');
+        $activities->addIndex(['archived_by_id'], 'IDX_B5F1AFE577BE2925');
+        $activities->addIndex(['updated_by_id'], 'IDX_B5F1AFE5896DBBDE');
+        $activities->addForeignKeyConstraint('projects', ['project_id'], ['id'], [], 'FK_B5F1AFE5166D1F9C');
+        $activities->addForeignKeyConstraint('users', ['archived_by_id'], ['id'], ['onDelete' => 'SET NULL'], 'FK_B5F1AFE577BE2925');
+        $activities->addForeignKeyConstraint('users', ['updated_by_id'], ['id'], ['onDelete' => 'SET NULL'], 'FK_B5F1AFE5896DBBDE');
+
+        $logs = $schema->createTable('activity_logs');
+        $logs->addColumn('id', Types::INTEGER, ['autoincrement' => true]);
+        $logs->addColumn('champ', Types::STRING, ['length' => 60]);
+        $logs->addColumn('ancienne_valeur', Types::TEXT, ['notnull' => false]);
+        $logs->addColumn('nouvelle_valeur', Types::TEXT, ['notnull' => false]);
+        $logs->addColumn('created_at', Types::DATETIME_IMMUTABLE);
+        $logs->addColumn('activity_id', Types::INTEGER);
+        $logs->addColumn('user_id', Types::INTEGER, ['notnull' => false]);
+        $logs->setPrimaryKey(['id']);
+        $logs->addIndex(['activity_id', 'created_at'], 'idx_activity_logs_activity');
+        $logs->addIndex(['activity_id'], 'IDX_F34B1DCE81C06096');
+        $logs->addIndex(['user_id'], 'IDX_F34B1DCEA76ED395');
+        $logs->addForeignKeyConstraint('activities', ['activity_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_F34B1DCE81C06096');
+        $logs->addForeignKeyConstraint('users', ['user_id'], ['id'], ['onDelete' => 'SET NULL'], 'FK_F34B1DCEA76ED395');
+
+        $assignations = $schema->createTable('activity_user');
+        $assignations->addColumn('id', Types::INTEGER, ['autoincrement' => true]);
+        $assignations->addColumn('role', Types::STRING, ['length' => 20]);
+        $assignations->addColumn('activity_id', Types::INTEGER);
+        $assignations->addColumn('user_id', Types::INTEGER);
+        $assignations->setPrimaryKey(['id']);
+        $assignations->addUniqueIndex(['activity_id', 'user_id', 'role'], 'uniq_activity_user_role');
+        $assignations->addIndex(['activity_id'], 'IDX_8E570DDB81C06096');
+        $assignations->addIndex(['user_id'], 'IDX_8E570DDBA76ED395');
+        $assignations->addForeignKeyConstraint('activities', ['activity_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_8E570DDB81C06096');
+        $assignations->addForeignKeyConstraint('users', ['user_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_8E570DDBA76ED395');
+
+        $tasks = $schema->createTable('tasks');
+        $tasks->addColumn('id', Types::INTEGER, ['autoincrement' => true]);
+        $tasks->addColumn('intitule', Types::STRING, ['length' => 500]);
+        $tasks->addColumn('fait', Types::BOOLEAN, ['default' => false]);
+        $tasks->addColumn('echeance', Types::DATE_IMMUTABLE, ['notnull' => false]);
+        $tasks->addColumn('ordre', Types::INTEGER, ['default' => 0]);
+        $tasks->addColumn('created_at', Types::DATETIME_IMMUTABLE);
+        $tasks->addColumn('updated_at', Types::DATETIME_IMMUTABLE);
+        $tasks->addColumn('activity_id', Types::INTEGER);
+        $tasks->addColumn('assignee_id', Types::INTEGER, ['notnull' => false]);
+        $tasks->addColumn('created_by_id', Types::INTEGER, ['notnull' => false]);
+        $tasks->setPrimaryKey(['id']);
+        $tasks->addIndex(['activity_id'], 'IDX_5058659781C06096');
+        $tasks->addIndex(['assignee_id'], 'IDX_5058659759EC7D60');
+        $tasks->addIndex(['created_by_id'], 'IDX_50586597B03A8386');
+        $tasks->addForeignKeyConstraint('activities', ['activity_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_5058659781C06096');
+        $tasks->addForeignKeyConstraint('users', ['assignee_id'], ['id'], ['onDelete' => 'SET NULL'], 'FK_5058659759EC7D60');
+        $tasks->addForeignKeyConstraint('users', ['created_by_id'], ['id'], ['onDelete' => 'SET NULL'], 'FK_50586597B03A8386');
     }
 
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('DROP TABLE activities');
-        $this->addSql('DROP TABLE activity_logs');
-        $this->addSql('DROP TABLE activity_user');
-        $this->addSql('DROP TABLE projects');
-        $this->addSql('DROP TABLE tasks');
-        $this->addSql('DROP TABLE users');
+        // Les tables qui portent des clés étrangères partent en premier.
+        foreach (['tasks', 'activity_user', 'activity_logs', 'activities', 'projects', 'users'] as $table) {
+            $schema->dropTable($table);
+        }
     }
 }

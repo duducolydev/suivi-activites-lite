@@ -32,9 +32,10 @@ final class ApiExceptionSubscriber implements EventSubscriberInterface
     {
         // Priorité choisie avec soin : APRÈS le listener du pare-feu (qui
         // transforme une AccessDeniedException en 401 via l'entry point, ou en
-        // AccessDeniedHttpException), mais AVANT le ErrorListener de Symfony,
-        // qui rendrait du HTML.
-        return [KernelEvents::EXCEPTION => ['onKernelException', 0]];
+        // AccessDeniedHttpException) et APRÈS la journalisation de Symfony
+        // (priorité 0), que poser une réponse court-circuiterait ; mais AVANT
+        // son rendu d'erreur (-128), qui produirait du HTML.
+        return [KernelEvents::EXCEPTION => ['onKernelException', -64]];
     }
 
     public function onKernelException(ExceptionEvent $event): void

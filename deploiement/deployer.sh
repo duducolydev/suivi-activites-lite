@@ -30,7 +30,7 @@ while [ "$#" -gt 0 ]; do
     --branche) BRANCHE="${2:?--branche attend un nom}"; shift 2 ;;
     --sans-git) AVEC_GIT=0; shift ;;
     --import) AVEC_IMPORT=1; shift ;;
-    -h | --help) sed -n '3,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) sed -n '3,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -59,35 +59,74 @@ api/.env.local est absent.
 MSG
 )"
 
-# `.env` est versionné : ses valeurs sont des exemples publics. Les retrouver
-# en production signifierait un compte administrateur au mot de passe connu.
-for defaut in 'ChangerCeMotDePasse2026' 'Ansd2026Provisoire'; do
-  if grep -q "$defaut" "$API/.env.local"; then
-    echouer "api/.env.local contient encore la valeur d'exemple « $defaut ».
+# Lit une variable de .env.local, guillemets retirés.
+valeur() {
+  sed -n "s/^$1=//p" "$API/.env.local" | tail -1 | tr -d '\r' | sed -E "s/^(['\"])(.*)\1\$/\2/"
+}
+
+[ "$(valeur APP_ENV)" = "prod" ] || echouer "api/.env.local doit contenir APP_ENV=prod."
+
+# Une variable oubliée ici ne provoque aucune erreur : Symfony reprend celle
+# de api/.env, versionné, donc connue de quiconque lit le dépôt. On exige
+# donc qu'elles soient présentes, et différentes de tout exemple publié.
+for variable in APP_SECRET DATABASE_URL ADMIN_PASSWORD IMPORT_MOT_DE_PASSE_PROVISOIRE; do
+  contenu="$(valeur "$variable")"
+
+  [ -n "$contenu" ] || echouer "$variable est absent ou vide dans api/.env.local."
+
+  case "$contenu" in
+    *a_definir_ici* | *a_remplacer* | *MOT_DE_PASSE_BASE* | *ChangeMe* | \
+      *ChangerCeMotDePasse2026* | *Ansd2026Provisoire*)
+      echouer "$variable contient encore une valeur d'exemple.
     Elle est publiée dans le dépôt : changez-la avant de déployer."
-  fi
+      ;;
+  esac
 done
 
-grep -qE '^APP_ENV=prod' "$API/.env.local" \
-  || echouer "api/.env.local doit contenir APP_ENV=prod."
+case "$(valeur DATABASE_URL)" in
+  mysql://*) ;;
+  *) echouer "DATABASE_URL doit pointer sur MySQL (mysql://...)." ;;
+esac
 
-grep -qE '^DATABASE_URL=.*mysql://' "$API/.env.local" \
-  || echouer "api/.env.local doit pointer DATABASE_URL sur MySQL."
-
-grep -qE '^APP_SECRET=.{32,}' "$API/.env.local" \
-  || echouer "APP_SECRET doit faire au moins 32 caractères.
+secret="$(valeur APP_SECRET)"
+[ "${#secret}" -ge 32 ] || echouer "APP_SECRET doit faire au moins 32 caractères.
     Engendrez-le : openssl rand -hex 32"
+
+for nom in ADMIN_PASSWORD IMPORT_MOT_DE_PASSE_PROVISOIRE; do
+  mdp="$(valeur "$nom")"
+  [ "${#mdp}" -ge 10 ] || echouer "$nom doit faire au moins 10 caractères."
+done
 
 ok "api/.env.local présent et renseigné"
 
-for outil in php composer node npm git; do
+# Le serveur peut porter plusieurs versions de PHP pour ses autres
+# applications : on vise la 8.4 sans changer celle qui est active par défaut.
+PHP="${PHP:-$(command -v php8.4 || command -v php || true)}"
+[ -n "$PHP" ] || echouer "PHP est introuvable."
+
+COMPOSER="$(command -v composer || true)"
+[ -n "$COMPOSER" ] || echouer "composer est introuvable."
+
+for outil in node npm git; do
   command -v "$outil" >/dev/null 2>&1 || echouer "$outil est introuvable."
 done
 
-php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' \
-  || echouer "PHP 8.2 minimum est requis (Symfony 7.4). Version : $(php -r 'echo PHP_VERSION;')"
+"$PHP" -r 'exit(PHP_VERSION_ID >= 80400 ? 0 : 1);' \
+  || echouer "PHP 8.4 minimum est requis (Doctrine). Version : $("$PHP" -r 'echo PHP_VERSION;')"
 
-ok "PHP $(php -r 'echo PHP_VERSION;') · Node $(node -v) · $(composer --version | cut -d' ' -f1-3)"
+node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)' \
+  || echouer "Node 22.12 minimum est requis (Vite 8, Vitest 5). Version : $(node -v)"
+
+ok "PHP $("$PHP" -r 'echo PHP_VERSION;') · Node $(node -v)"
+
+UTILISATEUR_WEB="${UTILISATEUR_WEB:-www-data}"
+id -u "$UTILISATEUR_WEB" >/dev/null 2>&1 \
+  || echouer "l'utilisateur $UTILISATEUR_WEB n'existe pas. Indiquez celui de PHP-FPM :
+    UTILISATEUR_WEB=<nom> ./deploiement/deployer.sh"
+
+en_root() {
+  if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo "$@"; fi
+}
 
 # ---------------------------------------------------------------------------
 # Récupération du code
@@ -127,23 +166,39 @@ fi
 # Back
 # ---------------------------------------------------------------------------
 
+etape "Droits"
+
+# PHP-FPM doit lire les secrets, les autres comptes du serveur non.
+en_root chown "$(id -un):$UTILISATEUR_WEB" "$API/.env.local"
+en_root chmod 640 "$API/.env.local"
+
+# api/var appartient au serveur web entre deux déploiements. On le reprend le
+# temps de reconstruire le cache, et on le rend quoi qu'il arrive : un échec
+# en cours de route ne doit pas laisser le site sans dossier inscriptible.
+rendre_var() { en_root chown -R "$UTILISATEUR_WEB:$UTILISATEUR_WEB" "$API/var"; }
+
+mkdir -p "$API/var"
+trap rendre_var EXIT
+en_root chown -R "$(id -un)" "$API/var"
+ok "api/.env.local lisible par $UTILISATEUR_WEB, api/var repris pour la durée du déploiement"
+
 etape "Dépendances PHP"
 cd "$API"
-composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+"$PHP" "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction --no-progress
 ok "vendor à jour"
 
 etape "Base de données"
-php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+"$PHP" bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 ok "migrations appliquées"
 
 if [ "$AVEC_IMPORT" -eq 1 ]; then
   etape "Import initial du classeur"
-  php bin/console app:import:bilan --no-interaction
+  "$PHP" bin/console app:import:bilan --no-interaction
 fi
 
 etape "Cache Symfony"
-php bin/console cache:clear --env=prod --no-debug
-php bin/console cache:warmup --env=prod --no-debug
+"$PHP" bin/console cache:clear --env=prod --no-debug
+"$PHP" bin/console cache:warmup --env=prod --no-debug
 ok "cache reconstruit"
 
 # ---------------------------------------------------------------------------
@@ -162,32 +217,22 @@ npm run build
 ok "web/dist reconstruit ($(du -sh "$WEB/dist" | cut -f1))"
 
 # ---------------------------------------------------------------------------
-# Droits et rechargement
+# Rechargement
 # ---------------------------------------------------------------------------
 
-etape "Droits sur les dossiers inscriptibles"
-UTILISATEUR_WEB="${UTILISATEUR_WEB:-www-data}"
+etape "Mise en service"
+rendre_var
+ok "api/var rendu à $UTILISATEUR_WEB"
 
-if id -u "$UTILISATEUR_WEB" >/dev/null 2>&1; then
-  if [ "$(id -u)" -eq 0 ] || command -v sudo >/dev/null 2>&1; then
-    ${SUDO:-sudo} chown -R "$UTILISATEUR_WEB:$UTILISATEUR_WEB" "$API/var"
-    ok "api/var appartient à $UTILISATEUR_WEB"
-  else
-    alerte "droits non modifiés : ni root ni sudo"
-  fi
+# Le service qui correspond au PHP employé, pas le premier trouvé.
+SERVICE_FPM="${SERVICE_FPM:-php$("$PHP" -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')-fpm}"
+
+if en_root systemctl reload "$SERVICE_FPM"; then
+  ok "$SERVICE_FPM rechargé"
 else
-  alerte "utilisateur $UTILISATEUR_WEB inconnu : droits non modifiés"
-fi
-
-etape "Rechargement de PHP-FPM"
-SERVICE_FPM="${SERVICE_FPM:-$(systemctl list-units --type=service --no-legend 'php*-fpm.service' 2>/dev/null | awk '{print $1}' | head -1)}"
-
-if [ -n "$SERVICE_FPM" ]; then
-  ${SUDO:-sudo} systemctl reload "$SERVICE_FPM" && ok "$SERVICE_FPM rechargé"
-else
-  alerte "service PHP-FPM introuvable : rechargez-le à la main"
+  alerte "$SERVICE_FPM non rechargé : l'ancien code peut rester en mémoire. Rechargez-le à la main."
 fi
 
 printf '\n%sDéploiement terminé.%s\n' "$GRAS" "$FIN"
 printf '  Commit   : %s\n' "$(cd "$RACINE" && git log -1 --format='%h %s')"
-printf '  Vérifiez : curl -s -o /dev/null -w "%%{http_code}\\n" http://localhost/api/me   (401 attendu)\n\n'
+printf '  Vérifiez : curl -s -o /dev/null -w "%%{http_code}\\n" http://10.7.200.41/api/me   (401 attendu)\n\n'

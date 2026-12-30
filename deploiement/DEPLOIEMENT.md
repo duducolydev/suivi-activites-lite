@@ -81,11 +81,11 @@ FLUSH PRIVILEGES;
 ## 3. Récupérer le code
 
 ```bash
-sudo mkdir -p /opt/suivi-activites
-sudo chown "$USER:$USER" /opt/suivi-activites
+sudo mkdir -p /opt/suivi_activites
+sudo chown "$USER:$USER" /opt/suivi_activites
 
-git clone https://github.com/duducolydev/suivi-activites-lite.git /opt/suivi-activites
-cd /opt/suivi-activites
+git clone https://github.com/duducolydev/suivi-activites-lite.git /opt/suivi_activites
+cd /opt/suivi_activites
 ```
 
 Si le dépôt est privé, utilisez une **clé de déploiement** plutôt que votre
@@ -105,7 +105,7 @@ Host github-suivi-di
 ```
 
 ```bash
-git clone git@github-suivi-di:duducolydev/suivi-activites-lite.git /opt/suivi-activites
+git clone git@github-suivi-di:duducolydev/suivi-activites-lite.git /opt/suivi_activites
 ```
 
 ---
@@ -113,7 +113,7 @@ git clone git@github-suivi-di:duducolydev/suivi-activites-lite.git /opt/suivi-ac
 ## 4. La configuration locale
 
 ```bash
-cd /opt/suivi-activites
+cd /opt/suivi_activites
 cp deploiement/env.local.exemple api/.env.local
 chmod 600 api/.env.local
 nano api/.env.local
@@ -183,7 +183,7 @@ visiteur non connecté. Utilisez bien l'adresse déclarée dans `server_name` :
 ## 7. Les déploiements suivants
 
 ```bash
-cd /opt/suivi-activites
+cd /opt/suivi_activites
 ./deploiement/deployer.sh
 ```
 

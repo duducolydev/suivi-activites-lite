@@ -4,7 +4,7 @@
 #
 # À exécuter SUR LE SERVEUR, depuis la racine du dépôt :
 #
-#   cd /opt/suivi-activites && ./deploiement/deployer.sh
+#   cd /opt/suivi_activites && ./deploiement/deployer.sh
 #
 # Il récupère le code depuis git, reconstruit, migre la base et recharge
 # PHP-FPM. Il ne touche jamais à api/.env.local, qui porte les secrets.

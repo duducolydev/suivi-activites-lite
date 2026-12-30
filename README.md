@@ -164,7 +164,7 @@ Trois points bloquants, tous issus de l'import :
 Le serveur récupère le code **par git**, il n'y a plus de copie de fichiers :
 
 ```bash
-cd /opt/suivi-activites
+cd /opt/suivi_activites
 ./deploiement/deployer.sh
 ```
 

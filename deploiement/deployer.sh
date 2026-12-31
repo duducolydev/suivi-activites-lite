@@ -97,6 +97,12 @@ for nom in ADMIN_PASSWORD IMPORT_MOT_DE_PASSE_PROVISOIRE; do
   [ "${#mdp}" -ge 10 ] || echouer "$nom doit faire au moins 10 caractères."
 done
 
+# Facultative : vide ou absente, le partage des agents reste fermé.
+cle_partage="$(valeur CLE_PARTAGE_AGENTS)"
+[ -z "$cle_partage" ] || [ "${#cle_partage}" -ge 32 ] \
+  || echouer "CLE_PARTAGE_AGENTS doit faire au moins 32 caractères.
+    Engendrez-la : openssl rand -hex 32"
+
 ok "api/.env.local présent et renseigné"
 
 # Le serveur peut porter plusieurs versions de PHP pour ses autres

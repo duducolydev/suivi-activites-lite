@@ -181,7 +181,7 @@ doit correspondre exactement à un commit.
 ## Tests
 
 ```bash
-cd api && php bin/phpunit      # 126 tests : import, droits, tâches, archivage, comptes, authentification
+cd api && php bin/phpunit      # 132 tests : import, droits, tâches, archivage, comptes, authentification, partage
 cd web && npm test             # 58 tests : filtrage, regroupement, export Excel, panneaux
 cd web && npm run build        # vérification des types + build
 ```

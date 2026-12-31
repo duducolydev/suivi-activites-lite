@@ -13,6 +13,16 @@ security:
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
 
+        # Applications tierces : une clé dans l'en-tête Authorization, ni compte
+        # ni session. Placé avant « main », qui prendrait sinon la requête.
+        partage:
+            pattern: ^/api/partage(/|$)
+            stateless: true
+            access_token:
+                token_handler: App\Security\ClePartageHandler
+                failure_handler: App\Security\ClePartageHandler
+            entry_point: App\Security\ClePartageHandler
+
         main:
             lazy: true
             provider: app_users
@@ -35,6 +45,7 @@ security:
     access_control:
         - { path: ^/api/auth/login$, roles: PUBLIC_ACCESS }
         - { path: ^/api/auth/logout$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/partage(/|$), roles: ROLE_PARTAGE }
         - { path: ^/api, roles: ROLE_USER }
 
 when@test:

@@ -213,6 +213,33 @@ division :
 3. **Une identité reste à confirmer** : `Moustapha MBENGUE`, qui peut être
    Moustapha DIOP ou Mouhammed MBENGUE mal orthographié.
 
+### Partager la liste des agents avec une autre application
+
+`GET /api/partage/agents` renvoie le matricule, le nom et le prénom des agents
+actifs, en lecture seule. L'accès se fait par une clé, sans compte, et cette
+clé n'ouvre rien d'autre. Tant qu'elle n'est pas définie, la route répond 401.
+
+```bash
+openssl rand -hex 32             # la clé, à transmettre par un canal privé
+nano api/.env.local              # CLE_PARTAGE_AGENTS=<la clé>
+```
+
+La clé est prise en compte dès l'enregistrement. Vérifiez :
+
+```bash
+curl -H "Authorization: Bearer <la clé>" http://10.7.200.41:8090/api/partage/agents
+```
+
+```json
+{"agents":[{"matricule":"0000","nom":"NOM","prenom":"Prénom"}]}
+```
+
+`matricule` vaut `null` quand la fiche de l'agent n'en porte pas : complétez-la
+depuis la page Agents. Pour révoquer l'accès, changez la clé ou videz-la.
+
+> Le site est servi en HTTP : la clé circule en clair. N'utilisez cette route
+> que depuis le réseau interne, et d'un serveur plutôt que d'un navigateur.
+
 ### Sauvegarde
 
 ```bash

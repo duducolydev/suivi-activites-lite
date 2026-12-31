@@ -234,6 +234,17 @@ curl -H "Authorization: Bearer <la clé>" http://10.7.200.41:8090/api/partage/ag
 {"agents":[{"matricule":"0000","nom":"NOM","prenom":"Prénom"}]}
 ```
 
+Pour retrouver un agent par son matricule (404 si aucun agent actif ne le
+porte) :
+
+```bash
+curl -H "Authorization: Bearer <la clé>" http://10.7.200.41:8090/api/partage/agents/0000
+```
+
+```json
+{"agent":{"matricule":"0000","nom":"NOM","prenom":"Prénom"}}
+```
+
 `matricule` vaut `null` quand la fiche de l'agent n'en porte pas : complétez-la
 depuis la page Agents. Pour révoquer l'accès, changez la clé ou videz-la.
 

@@ -38,6 +38,17 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->findOneBy(['email' => $email]);
     }
 
+    /** Sans tenir compte de la casse : « p7519 » retrouve « P7519 ». */
+    public function findActifParMatricule(string $matricule): ?User
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.actif = true')
+            ->andWhere('UPPER(u.matricule) = :matricule')
+            ->setParameter('matricule', mb_strtoupper(trim($matricule)))
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /** @return list<User> */
     public function findActifsTriesParNom(): array
     {

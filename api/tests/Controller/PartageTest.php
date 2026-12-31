@@ -40,6 +40,42 @@ final class PartageTest extends ScenarioWebTestCase
         ]], $this->reponseJson());
     }
 
+    public function testOnRetrouveUnAgentParSonMatricule(): void
+    {
+        $this->agent->setMatricule('P7519');
+        $this->em->flush();
+
+        foreach (['P7519', 'p7519'] as $matricule) {
+            $this->appeler('GET', '/api/partage/agents/'.$matricule, self::CLE);
+
+            self::assertResponseIsSuccessful();
+            self::assertSame(
+                ['agent' => ['matricule' => 'P7519', 'nom' => 'COLY', 'prenom' => 'Doudou']],
+                $this->reponseJson(),
+            );
+        }
+    }
+
+    public function testUnMatriculeInconnuOuDUnAgentInactifEstIntrouvable(): void
+    {
+        $this->autreAgent->setMatricule('1338')->setActif(false);
+        $this->em->flush();
+
+        foreach (['9999', '1338'] as $matricule) {
+            $this->appeler('GET', '/api/partage/agents/'.$matricule, self::CLE);
+
+            self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+            self::assertSame('Aucun agent actif ne porte ce matricule.', $this->reponseJson()['message']);
+        }
+    }
+
+    public function testLaRechercheParMatriculeExigeLaCle(): void
+    {
+        $this->appeler('GET', '/api/partage/agents/P7519', null);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_UNAUTHORIZED);
+    }
+
     public function testSansCleOnEstRefuse(): void
     {
         $this->appeler('GET', '/api/partage/agents', null);

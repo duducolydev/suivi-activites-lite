@@ -26,13 +26,28 @@ final class PartageController extends AbstractController
     {
         return new JsonResponse([
             'agents' => array_map(
-                static fn (User $agent): array => [
-                    'matricule' => $agent->getMatricule(),
-                    'nom' => $agent->getNom(),
-                    'prenom' => $agent->getPrenom(),
-                ],
+                self::presenter(...),
                 $utilisateurs->findActifsTriesParNom(),
             ),
         ]);
+    }
+
+    #[Route('/agents/{matricule}', name: 'agent', methods: ['GET'])]
+    public function agent(string $matricule, UserRepository $utilisateurs): JsonResponse
+    {
+        $agent = $utilisateurs->findActifParMatricule($matricule)
+            ?? throw $this->createNotFoundException('Aucun agent actif ne porte ce matricule.');
+
+        return new JsonResponse(['agent' => self::presenter($agent)]);
+    }
+
+    /** @return array{matricule: string|null, nom: string, prenom: string} */
+    private static function presenter(User $agent): array
+    {
+        return [
+            'matricule' => $agent->getMatricule(),
+            'nom' => $agent->getNom(),
+            'prenom' => $agent->getPrenom(),
+        ];
     }
 }

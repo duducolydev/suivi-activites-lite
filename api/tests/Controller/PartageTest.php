@@ -24,7 +24,7 @@ final class PartageTest extends ScenarioWebTestCase
         );
     }
 
-    public function testLaCleDonneLesAgentsActifsEtRienDAutre(): void
+    public function testLaCleDonneLesAgentsAvecLeurStatutEtRienDAutre(): void
     {
         $this->agent->setMatricule('1525');
         $this->autreAgent->setActif(false);
@@ -35,8 +35,9 @@ final class PartageTest extends ScenarioWebTestCase
         self::assertResponseIsSuccessful();
         // assertSame : un champ ajouté par mégarde doit faire échouer le test.
         self::assertSame(['agents' => [
-            ['matricule' => '1525', 'nom' => 'COLY', 'prenom' => 'Doudou'],
-            ['matricule' => null, 'nom' => 'MANE', 'prenom' => 'Bourama'],
+            ['matricule' => '1525', 'nom' => 'COLY', 'prenom' => 'Doudou', 'statut' => 'actif'],
+            ['matricule' => null, 'nom' => 'MANE', 'prenom' => 'Bourama', 'statut' => 'actif'],
+            ['matricule' => null, 'nom' => 'SOUNG', 'prenom' => 'Moussa', 'statut' => 'inactif'],
         ]], $this->reponseJson());
     }
 
@@ -50,23 +51,29 @@ final class PartageTest extends ScenarioWebTestCase
 
             self::assertResponseIsSuccessful();
             self::assertSame(
-                ['agent' => ['matricule' => 'P7519', 'nom' => 'COLY', 'prenom' => 'Doudou']],
+                ['agent' => ['matricule' => 'P7519', 'nom' => 'COLY', 'prenom' => 'Doudou', 'statut' => 'actif']],
                 $this->reponseJson(),
             );
         }
     }
 
-    public function testUnMatriculeInconnuOuDUnAgentInactifEstIntrouvable(): void
+    public function testUnAgentDesactiveEstTrouveAvecLeStatutInactif(): void
     {
         $this->autreAgent->setMatricule('1338')->setActif(false);
         $this->em->flush();
 
-        foreach (['9999', '1338'] as $matricule) {
-            $this->appeler('GET', '/api/partage/agents/'.$matricule, self::CLE);
+        $this->appeler('GET', '/api/partage/agents/1338', self::CLE);
 
-            self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
-            self::assertSame('Aucun agent actif ne porte ce matricule.', $this->reponseJson()['message']);
-        }
+        self::assertResponseIsSuccessful();
+        self::assertSame('inactif', $this->reponseJson()['agent']['statut']);
+    }
+
+    public function testUnMatriculeInconnuEstIntrouvable(): void
+    {
+        $this->appeler('GET', '/api/partage/agents/9999', self::CLE);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+        self::assertSame('Aucun agent ne porte ce matricule.', $this->reponseJson()['message']);
     }
 
     public function testLaRechercheParMatriculeExigeLaCle(): void
@@ -74,6 +81,27 @@ final class PartageTest extends ScenarioWebTestCase
         $this->appeler('GET', '/api/partage/agents/P7519', null);
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNAUTHORIZED);
+    }
+
+    public function testLeNavigateurPeutEnvoyerLaCleEnMotDePasse(): void
+    {
+        $this->client->request('GET', '/api/partage/agents', server: [
+            'PHP_AUTH_USER' => 'agents',
+            'PHP_AUTH_PW' => self::CLE,
+        ]);
+        self::assertResponseIsSuccessful();
+        self::assertCount(3, $this->reponseJson()['agents']);
+
+        $this->client->request('GET', '/api/partage/agents', server: [
+            'PHP_AUTH_USER' => 'agents',
+            'PHP_AUTH_PW' => 'mauvaise-cle',
+        ]);
+        self::assertResponseStatusCodeSame(Response::HTTP_UNAUTHORIZED);
+        // Sans cet en-tête, le navigateur n'ouvrirait pas sa fenêtre.
+        self::assertStringStartsWith(
+            'Basic ',
+            (string) $this->client->getResponse()->headers->get('WWW-Authenticate'),
+        );
     }
 
     public function testSansCleOnEstRefuse(): void

@@ -215,8 +215,8 @@ division :
 
 ### Partager la liste des agents avec une autre application
 
-`GET /api/partage/agents` renvoie le matricule, le nom et le prénom des agents
-actifs, en lecture seule. L'accès se fait par une clé, sans compte, et cette
+`GET /api/partage/agents` renvoie le matricule, le nom, le prénom et le statut
+(`actif` ou `inactif`) de tous les agents, en lecture seule. L'accès se fait par une clé, sans compte, et cette
 clé n'ouvre rien d'autre. Tant qu'elle n'est pas définie, la route répond 401.
 
 ```bash
@@ -231,19 +231,22 @@ curl -H "Authorization: Bearer <la clé>" http://10.7.200.41:8090/api/partage/ag
 ```
 
 ```json
-{"agents":[{"matricule":"0000","nom":"NOM","prenom":"Prénom"}]}
+{"agents":[{"matricule":"0000","nom":"NOM","prenom":"Prénom","statut":"actif"}]}
 ```
 
-Pour retrouver un agent par son matricule (404 si aucun agent actif ne le
-porte) :
+Pour retrouver un agent par son matricule (404 si aucun agent ne le porte) :
 
 ```bash
 curl -H "Authorization: Bearer <la clé>" http://10.7.200.41:8090/api/partage/agents/0000
 ```
 
 ```json
-{"agent":{"matricule":"0000","nom":"NOM","prenom":"Prénom"}}
+{"agent":{"matricule":"0000","nom":"NOM","prenom":"Prénom","statut":"actif"}}
 ```
+
+Depuis un navigateur, ouvrez simplement l'une de ces adresses : une fenêtre
+demande un identifiant (libre, par exemple `agents`) et un mot de passe, qui
+est la clé.
 
 `matricule` vaut `null` quand la fiche de l'agent n'en porte pas : complétez-la
 depuis la page Agents. Pour révoquer l'accès, changez la clé ou videz-la.

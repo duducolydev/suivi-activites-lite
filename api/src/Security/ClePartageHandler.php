@@ -61,7 +61,8 @@ final class ClePartageHandler implements
         return new JsonResponse(
             ['message' => $message],
             Response::HTTP_UNAUTHORIZED,
-            ['WWW-Authenticate' => 'Bearer'],
+            // « Basic » fait ouvrir au navigateur sa fenêtre de connexion.
+            ['WWW-Authenticate' => ['Basic realm="Partage des agents", charset="UTF-8"', 'Bearer']],
         );
     }
 }

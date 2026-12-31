@@ -20,6 +20,9 @@ security:
             stateless: true
             access_token:
                 token_handler: App\Security\ClePartageHandler
+                token_extractors:
+                    - header
+                    - App\Security\CleParNavigateurExtractor
                 failure_handler: App\Security\ClePartageHandler
             entry_point: App\Security\ClePartageHandler
 
